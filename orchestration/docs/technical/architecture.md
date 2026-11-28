@@ -101,7 +101,7 @@ The exact scaffold may place SSR and server configuration files in additional An
 
 ### `src/app/shared/ui/`
 
-- Contains reusable, standalone, OnPush presentation controls with no product-specific copy.
+- Contains reusable, standalone (`standalone: true` set explicitly), OnPush presentation controls with no product-specific copy.
 - Required controls are Button, Modal, Toast/Notification, Card, SectionHeading, FormField, Icon, and Accordion.
 - Components must support `data-testid`, accessible defaults, and hydration-safe rendering.
 - Every shared component uses the `shared-` selector prefix (for example `shared-button`, `shared-modal`, `shared-toast`, `shared-icon`), and its class name carries the same prefix (`SharedButtonComponent`). Enforce the selector prefix with a lint rule so non-shared components cannot use it and shared components cannot omit it.

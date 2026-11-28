@@ -133,7 +133,7 @@ Outcome and reason:
 Acceptance criteria (observable):
 In scope (paths) / Out of scope:
 Source docs and findings (exact paths):
-Constraints: standalone, OnPush, zoneless, SSR/hydration safe, a11y, i18n markers, Vitest, Oxlint/Oxfmt, no ESLint/Prettier
+Constraints: standalone (`standalone: true` explicit), OnPush, zoneless, SSR/hydration safe, a11y, i18n markers, Vitest, Oxlint/Oxfmt, no ESLint/Prettier
 Checks to run (exact commands) and known baseline:
 Confirmed decisions / Unresolved questions (do not guess):
 Correction cycle: n of 2
