@@ -23,6 +23,7 @@ Unless stated otherwise, application paths in this document are relative to the 
 - Use Vitest for unit/component tests and Playwright for E2E tests; see [Testing](./testing.md).
 - Follow Angular conventions and [Project architecture](./architecture.md). Run application commands from the repository root.
 - Use Oxlint for linting and Oxfmt for formatting. They are separate Oxc tools: `npm run lint` runs `oxlint`, and `npm run format:check` runs `oxfmt --check`. Do not install or configure ESLint or Prettier.
+- Enable Oxlint's `sort-imports` rule as an error in the Oxlint configuration so imports are properly sorted. Configure it for sorting only: `ignoreCase: true`, `allowSeparatedGroups: false`, and no blank lines or comment-delimited groups between imports; sort import declarations and the named members within each import alphabetically. Verify at scaffold time that the installed Oxlint version supports the rule and options, and record the exact configuration in the Stage 1 gate report; the lint gate must fail on an unsorted import.
 - Guard browser-only API calls (`localStorage`, `window`, `document`, `matchMedia`, `IntersectionObserver`) with `isPlatformBrowser` or `afterNextRender`, so SSR/prerender does not break.
 - Do not use `ng new` interactive prompts; pass all flags explicitly for a reproducible scaffold, including `--prefix pic` so the default `app` selector prefix is replaced by `pic`.
 
