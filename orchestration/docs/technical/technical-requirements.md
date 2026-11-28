@@ -104,7 +104,7 @@ The language switcher, the theme mode switcher, and the back-to-top (scroll to t
 - Use one shared size token and one shared style (border, background, hover, focus-visible, and pressed states) for all three so they look consistent in both themes and at all breakpoints.
 - The touch target is at least 44x44 CSS px, with a visible `:focus-visible` indicator that follows the circle.
 - Each has an accessible name through `aria-label` (localized) because the button shows only an icon or short code. The language switcher indicates the target language (for example `PL`/`EN`) and the current language through accessible text, not color alone.
-- Implement them as a shared UI component or shared styles, not three separate copies.
+- Implement them as shared UI components (`shared-` selector prefix, for example `shared-language-switcher`, `shared-theme-toggle`, `shared-back-to-top`) or shared styles, not three separate copies.
 
 ### Internationalization and hydration
 
