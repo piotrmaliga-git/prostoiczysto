@@ -103,7 +103,7 @@ SEO service and metadata, sitemap, robots, favicon; README (Formspree setup, hos
 Defaults chosen while the user was unavailable; change them here before the affected stage.
 
 - **Gate review:** Orchestrator plus an independent read-only review of the stage diff before a gate is declared passed.
-- **Placeholder marker:** non-final copy starts with `[PLACEHOLDER]` in each language; non-copy placeholders (URLs, email, social links) use constants named with a `PLACEHOLDER_` prefix and a comment.
+- **Placeholder marker:** non-final copy starts with `[PLACEHOLDER]` in each language; non-copy placeholders (URLs, email, social links) use constants named with a `PLACEHOLDER_` prefix (no comment; the prefix is the marker).
 - **Accessibility and performance automation, mutation tool, Vercel previews:** see [Testing](technical/testing.md) and [Technical requirements](technical/technical-requirements.md#preview-deployments).
 - **Production hosting:** undecided; no auto-deploy workflow without separate approval. Stage 2 stays host-agnostic: a generated root page plus `vercel.json` for previews, with the rewrite rules any other static host would need documented in the README.
 - **Definition of done:** a task is done only when each item is evidenced in the gate report (a skipped check means not done): acceptance criteria marked met/unmet; the quality gate passed; new behavior has a meaningful test and bug fixes a regression test; SSR safety (guarded browser APIs, `ngh` markers); i18n markers with Polish translated or `[PLACEHOLDER]`; accessibility (roles, keyboard, focus, reduced motion) checked for touched UI; dependency direction respected; no invented business facts; Orchestrator re-ran the checks and inspected the diff.

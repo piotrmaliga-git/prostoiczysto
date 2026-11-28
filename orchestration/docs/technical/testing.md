@@ -23,7 +23,7 @@ Also set `i18nMissingTranslation` to `error` in `angular.json`. Prove the check 
 
 ## Accessibility and performance automation
 
-- Use `@axe-core/playwright` in a shared fixture with the `wcag2a`, `wcag2aa` and `wcag21aa` tags; any violation fails the test. Expose the suite as `npm run a11y`; it is a pull-request CI gate (see [Technical requirements](./technical-requirements.md#pull-requests)) and also runs locally at the Stage 3 and Stage 4 gates. Run it for `/pl` and `/en`, light and dark themes, mobile and desktop viewports, and with the mobile menu, a toast and the lightbox open. Exclusions need a written reason. Automated checks do not replace the manual keyboard, contrast and reduced-motion checks below.
+- Use `@axe-core/playwright` in a shared fixture with the `wcag2a`, `wcag2aa` and `wcag21aa` tags; any violation fails the test. Expose the suite as `npm run a11y`; it is a pull-request CI gate (see [Technical requirements](./technical-requirements.md#pull-requests)) and also runs locally at the Stage 3 and Stage 4 gates. Run it for `/pl` and `/en`, light and dark themes, mobile and desktop viewports, and with the mobile menu, a toast and the lightbox open. Exclusions need a reason recorded in the gate report, not in a code comment. Automated checks do not replace the manual keyboard, contrast and reduced-motion checks below.
 - In Stage 6, run `@lhci/cli` against the production build for both locales: accessibility and SEO at least 0.95, best practices at least 0.9, CLS at most 0.1; record performance as a warning until a baseline exists. Lighthouse is not a required pull-request gate unless the CI section is updated.
 
 ## Traceability

@@ -146,7 +146,7 @@ The exact scaffold may place SSR and server configuration files in additional An
 
 - Contains the catalogs for Angular's built-in i18n.
 - English is the source locale. Extract marked template messages and `$localize` strings into `messages.xlf`; maintain Polish translations in `messages.pl.xlf`.
-- Keep source code, component names, service names, developer comments, technical identifiers, and test descriptions in English.
+- Keep source code, component names, service names, technical identifiers, and test descriptions in English. Code contains no comments (see [Technical requirements](./technical-requirements.md#architecture-and-responsibility-boundaries)).
 - Configure Angular's localized builds to emit the English source locale at `/en` and the Polish translation at `/pl`.
 - Validate the Polish XLIFF catalog against the extracted English messages; do not maintain a parallel JSON dictionary or duplicate translated copy in TypeScript constants.
 - Compile locale-specific messages into each output so server rendering and hydration use the same locale without a runtime translation loader.
