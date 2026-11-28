@@ -28,6 +28,7 @@ This document defines what the Prosto i Czysto landing page must contain and how
 - `**`: lazy-loaded, styled 404 page with a link back home. Localize it when the URL starts with `/pl` or `/en`; otherwise use Polish.
 - Language switching performs a full-document navigation between the separately localized `/pl` and `/en` outputs, preserves the current hash/section, and saves the choice. Do not switch translations in-place inside the running app.
 - Header navigation order: About, Machines, Gallery, Pricing, FAQ, Contact.
+- The About section is written in the first person, about the owner personally. Its Polish navigation label and heading are `O mnie` (not `O nas`); the English label and heading are `About me`. Keep the section id `about`.
 
 ## Page sections
 
@@ -41,7 +42,7 @@ Keep the section order below. It follows the intended landing-page flow: hook, i
    - Primary CTA scrolls to Contact; secondary CTA scrolls to Pricing.
 2. **About**
    - Use `orchestration/docs/images/photo_ex.jpg` as the temporary photo placeholder.
-   - Include clearly marked Polish and English placeholder copy.
+   - Include clearly marked Polish and English placeholder copy, written in the first person ("O mnie" / "About me"), not as a company ("O nas").
 3. **Machines**
    - One card per machine, using `orchestration/docs/images/photo_ex.jpg` as the temporary photo placeholder, with name, translated placeholder description, and product link where available.
    - Cleaning:
