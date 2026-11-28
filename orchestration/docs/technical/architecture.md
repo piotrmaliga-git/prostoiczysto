@@ -122,14 +122,14 @@ The exact scaffold may place SSR and server configuration files in additional An
 
 ### `src/app/utils/`
 
-- Contains shared, framework-independent utilities with no DOM or injectable-service dependency. Organize shared code into focused category folders:
-  - `constants/` for reusable constant values.
+- Contains all constants, enums, interfaces, types, and code-based translations used by components and services, not only reusable ones. Organize them into focused category folders:
+  - `constants/` for constant values.
   - `enums/` for runtime enum declarations.
-  - `interfaces/` for shared object contracts.
+  - `interfaces/` for object contracts.
   - `translations/` for code-based localization helpers and messages.
-  - `types/` for type aliases, unions, and other shared type declarations.
-- Keep each concern in a descriptive, dedicated file. Do not put reusable declarations or translation cases in component or service implementation files.
-- Use these folders for shared concerns; keep feature-specific declarations in separate files within their feature area rather than turning `utils/` into a catch-all.
+  - `types/` for type aliases, unions, and other type declarations.
+- Keep each concern in a descriptive, dedicated file. Component and service files must not declare constants, module-level variables, enums, interfaces, types, or translations; they import them from here.
+- Organize files inside each category folder by feature or topic, and keep utilities free of DOM and injectable-service dependencies.
 
 ### `src/app/utils/translations/`
 
