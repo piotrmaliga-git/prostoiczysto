@@ -101,11 +101,11 @@ The exact scaffold may place SSR and server configuration files in additional An
 
 ### `src/app/shared/ui/`
 
-- Contains reusable, standalone, OnPush presentation controls with no product-specific copy.
+- Contains reusable, standalone (`standalone: true` set explicitly), OnPush presentation controls with no product-specific copy.
 - Required controls are Button, Modal, Toast/Notification, Card, SectionHeading, FormField, Icon, and Accordion.
 - Components must support `data-testid`, accessible defaults, and hydration-safe rendering.
-
-### `src/app/routes/`
+- Every shared component uses the `shared-` selector prefix (for example `shared-button`, `shared-modal`, `shared-toast`, `shared-icon`), and its class name carries the same prefix (`SharedButtonComponent`). Enforce the selector prefix with a lint rule so non-shared components cannot use it and shared components cannot omit it.
+- All other components (pages and feature components) use the `pic` selector prefix instead of Angular's default `app` (for example `pic-header`, `pic-hero`, `pic-contact`). Set it as the project prefix in `angular.json` (`"prefix": "pic"`), and pass `--prefix pic` to `ng new` so generated components use it. No `app-` selectors remain except the root component if the CLI requires it; set that to `pic-root`.
 
 - Contains route definitions, route guards or resolvers, and lazy-loading configuration.
 - Contains route-level metadata and redirects for `/`, `/pl`, `/en`, and `**`.
@@ -122,14 +122,15 @@ The exact scaffold may place SSR and server configuration files in additional An
 
 ### `src/app/utils/`
 
-- Contains shared, framework-independent utilities with no DOM or injectable-service dependency. Organize shared code into focused category folders:
-  - `constants/` for reusable constant values.
+- Contains all constants, enums, interfaces, types, and code-based translations used by components and services, not only reusable ones. Organize them into focused category folders:
+  - `constants/` for constant values.
   - `enums/` for runtime enum declarations.
-  - `interfaces/` for shared object contracts.
+  - `interfaces/` for object contracts.
   - `translations/` for code-based localization helpers and messages.
-  - `types/` for type aliases, unions, and other shared type declarations.
-- Keep each concern in a descriptive, dedicated file. Do not put reusable declarations or translation cases in component or service implementation files.
-- Use these folders for shared concerns; keep feature-specific declarations in separate files within their feature area rather than turning `utils/` into a catch-all.
+  - `types/` for type aliases, unions, and other type declarations.
+- Use TypeScript path aliases (`@pages`, `@components`, `@shared`, `@routes`, `@service`, `@pipes`, `@utils`, `@environments`) as defined in [Technical requirements](./technical-requirements.md) instead of deep relative imports.
+- Keep each concern in a descriptive, dedicated file. Component and service files must not declare constants, module-level variables, enums, interfaces, types, or translations; they import them from here.
+- Organize files inside each category folder by feature or topic, and keep utilities free of DOM and injectable-service dependencies.
 
 ### `src/app/utils/translations/`
 
@@ -147,7 +148,7 @@ The exact scaffold may place SSR and server configuration files in additional An
 
 - Contains the catalogs for Angular's built-in i18n.
 - English is the source locale. Extract marked template messages and `$localize` strings into `messages.xlf`; maintain Polish translations in `messages.pl.xlf`.
-- Keep source code, component names, service names, developer comments, technical identifiers, and test descriptions in English.
+- Keep source code, component names, service names, technical identifiers, and test descriptions in English. Code contains no comments (see [Technical requirements](./technical-requirements.md#architecture-and-responsibility-boundaries)).
 - Configure Angular's localized builds to emit the English source locale at `/en` and the Polish translation at `/pl`.
 - Validate the Polish XLIFF catalog against the extracted English messages; do not maintain a parallel JSON dictionary or duplicate translated copy in TypeScript constants.
 - Compile locale-specific messages into each output so server rendering and hydration use the same locale without a runtime translation loader.
@@ -162,7 +163,7 @@ The exact scaffold may place SSR and server configuration files in additional An
 ### `src/styles/`
 
 - Contains global styles, Tailwind entry styles, theme variables, and reset/base styles.
-- Components keep component-local styles unless a rule is intentionally global.
+- Long component styles live here, not in the component: put them in a dedicated file such as `src/styles/components/<component-name>.css` (mirroring the component name) and reference it from the component with `styleUrl`. Components keep only short inline or local styles (roughly 15 lines or fewer); never use a long inline `styles` array. Intentionally global rules stay in the global entry styles.
 
 ### `public/`
 

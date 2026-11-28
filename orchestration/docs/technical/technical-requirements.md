@@ -10,6 +10,7 @@ Unless stated otherwise, application paths in this document are relative to the 
 - Use npm and npm scripts. Commit the lockfile and use `npm ci` in CI.
 - For libraries and tooling without a specified version, select the latest stable release compatible with the rest of the stack at scaffold time. Pin resolved dependency versions in `package.json` and `package-lock.json`; CI must use the lockfile.
 - Use the latest stable Angular at scaffold time, with fully standalone components.
+- Set `standalone: true` explicitly in the decorator of every component, directive, and pipe, even where the Angular version defaults to it. Do not create `NgModule`s. Standalone components import their own dependencies.
 - Build a genuinely zoneless app: do not rely on Zone.js-based change detection, and use the zoneless setup supported by the pinned Angular version. Use `ChangeDetectionStrategy.OnPush` on every component.
 - Use Angular Signals as the default model for application and UI state: use `signal` for writable state and `computed` for derived state. Keep `effect` for necessary imperative side effects. This is signals-first, not signals-only: use RxJS where stream-based APIs or asynchronous flows fit better, and use Angular's supported interop APIs when signals and observables need to work together.
 - Use Angular's new control flow (`@if`, `@for`, `@switch`).
@@ -17,12 +18,24 @@ Unless stated otherwise, application paths in this document are relative to the 
 - Angular hydration is required. Use incremental hydration selectively, as described below.
 - Use lazy-loaded routes.
 - Use the latest stable Tailwind CSS at scaffold time plus CSS variables for theming.
+- Do not write long styles inside a component. Move them to the `src/styles/` folder as defined in [Project architecture](./architecture.md); keep only short rules local to a component.
 - Use Angular's built-in compile-time i18n with `@angular/localize`. Do not add Transloco or another runtime translation library.
 - Use Vitest for unit/component tests and Playwright for E2E tests; see [Testing](./testing.md).
 - Follow Angular conventions and [Project architecture](./architecture.md). Run application commands from the repository root.
+- Use TypeScript path aliases defined in `tsconfig.json` (`compilerOptions.paths`, with `baseUrl` set to `src`), one per top-level folder under `src/app/`, and import through them instead of deep relative paths:
+  - `@pages/*` -> `app/pages/*`
+  - `@components/*` -> `app/components/*`
+  - `@shared/*` -> `app/shared/*`
+  - `@routes/*` -> `app/routes/*`
+  - `@service/*` -> `app/service/*`
+  - `@pipes/*` -> `app/pipes/*`
+  - `@utils/*` -> `app/utils/*` (for example `@utils/constants/...`, `@utils/enums/...`, `@utils/interfaces/...`, `@utils/translations/...`, `@utils/types/...`)
+  - `@environments/*` -> `environments/*`
+- Do not define an alias named `@types`, because it collides with the `@types/*` scope of installed type packages. Do not use `../` imports that leave the current feature folder; same-folder `./` imports are allowed. Keep the aliases consistent in `tsconfig.app.json`, `tsconfig.spec.json`, the Vitest configuration, and the Playwright configuration where those tools import application code; verify the build, tests, and SSR server resolve them.
 - Use Oxlint for linting and Oxfmt for formatting. They are separate Oxc tools: `npm run lint` runs `oxlint`, and `npm run format:check` runs `oxfmt --check`. Do not install or configure ESLint or Prettier.
+- Enable Oxlint's `sort-imports` rule as an error in the Oxlint configuration so imports are properly sorted. Configure it for sorting only: `ignoreCase: true`, `allowSeparatedGroups: false`, and no blank lines or comment-delimited groups between imports; sort import declarations and the named members within each import alphabetically. Verify at scaffold time that the installed Oxlint version supports the rule and options, and record the exact configuration in the Stage 1 gate report; the lint gate must fail on an unsorted import.
 - Guard browser-only API calls (`localStorage`, `window`, `document`, `matchMedia`, `IntersectionObserver`) with `isPlatformBrowser` or `afterNextRender`, so SSR/prerender does not break.
-- Do not use `ng new` interactive prompts; pass all flags explicitly for a reproducible scaffold.
+- Do not use `ng new` interactive prompts; pass all flags explicitly for a reproducible scaffold, including `--prefix pic` so the default `app` selector prefix is replaced by `pic`.
 
 ## Architecture and responsibility boundaries
 
@@ -30,7 +43,8 @@ Unless stated otherwise, application paths in this document are relative to the 
 - Keep product facts and visitor-facing requirements in [Product requirements](../product/product-requirements.md); keep technical implementation constraints in this document.
 - Keep uncertain business details as clearly marked placeholders. Do not invent prices, contact details, marketing copy, or other business facts.
 - Prefer simple, maintainable Angular patterns and avoid introducing abstractions without a demonstrated need.
-- Put shared constants, enums, interfaces, translation helpers, and type aliases in focused files under the matching `src/app/utils/` category folders. Do not define reusable declarations or translation cases inside component or service implementation files. Keep feature-specific declarations in separate files within their feature area.
+- Component and service files contain only the class and its logic. Do not declare constants, module-level variables, enums, interfaces, types, or translations (including `$localize` messages and translation cases) inside any component or service file, whether they are reusable or used by that one file only. Put every such declaration in its own descriptive file under the matching `src/app/utils/` category folder (`constants/`, `enums/`, `interfaces/`, `types/`, `translations/`) and import it. Only the state the class itself needs (injected dependencies, signals, inputs, outputs, and local variables inside methods) stays in the class.
+- No comments in code: do not write comments in TypeScript, HTML templates, SCSS/CSS, scripts, or configuration files that allow them. Express intent through clear names and small functions instead. Remove comments generated by scaffolding or tools. Tool-required directives (for example a `// @ts-expect-error` or a linter directive) are avoided; if one is unavoidable, report it to Orchestrator. This does not apply to Markdown documentation.
 
 ## SSR and hydration
 
@@ -87,6 +101,24 @@ Rules:
 - DOM-touching third-party scripts load only after hydration via `afterNextRender`. Prefer no third-party scripts.
 - `ngSkipHydration` is a last resort; target zero uses. Document any use and how to remove it in the README.
 - Set title, meta, canonical, hreflang, and JSON-LD through Angular `Title`/`Meta` services or an SEO service during SSR, not template `innerHTML`.
+
+### Active navigation section
+
+- Determine the active section with a single `IntersectionObserver` over the `<section id="...">` elements, created only in the browser (`afterNextRender`) and disconnected on destroy. Use a root margin that accounts for the sticky header height so a section becomes active when it occupies the area just below the header.
+- Keep the active id in a signal. The server and first client render have no active link, so hydration output stays identical; the state changes only after hydration.
+- Bind `aria-current="true"` and an active CSS class on the matching link. Style the active state in both themes with sufficient contrast and a non-color cue.
+- Clicking a link sets the active link immediately; the observer must not make it flicker through intermediate sections during smooth scrolling. Under `prefers-reduced-motion`, the behavior is the same without animation.
+- Contact, as the last section, must become active when it is reached even if it is shorter than the viewport.
+
+### Circular utility buttons
+
+The language switcher, the theme mode switcher, and the back-to-top (scroll to top) button are circular icon buttons:
+
+- Use a perfect circle: equal `width` and `height` with `border-radius: 50%`. Do not use pills, rounded rectangles, or square buttons.
+- Use one shared size token and one shared style (border, background, hover, focus-visible, and pressed states) for all three so they look consistent in both themes and at all breakpoints.
+- The touch target is at least 44x44 CSS px, with a visible `:focus-visible` indicator that follows the circle.
+- Each has an accessible name through `aria-label` (localized) because the button shows only an icon or short code. The language switcher indicates the target language (for example `PL`/`EN`) and the current language through accessible text, not color alone.
+- Implement them as shared UI components (`shared-` selector prefix, for example `shared-language-switcher`, `shared-theme-toggle`, `shared-back-to-top`) or shared styles, not three separate copies.
 
 ### Internationalization and hydration
 

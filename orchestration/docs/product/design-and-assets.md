@@ -8,6 +8,7 @@ Use the business card image at `../images/prosto_i_czysto_wizytówka.png` as the
 
 - Take the website's brand colors from the card and map them to CSS variables for dark and light themes. Do not take colors from inspiration websites.
 - Reuse or recreate the logo/brand mark as SVG if possible.
+- Brand name wordmark: display it in uppercase, as on the card (`PROSTO I CZYSTO`), in a bold sans-serif wordmark style, with "CZYSTO" in the accent color and "PROSTO I" in the primary text color. Apply this wherever the name is shown as a wordmark (header, hero, footer). Use CSS `text-transform: uppercase` so the source text stays "Prosto i Czysto" for page titles, meta tags, JSON-LD, alt text, and screen readers; do not type the name in all caps in content or translations.
 
 Use the websites and concepts in [Secondary inspiration](#secondary-inspiration) as references for what makes an effective website: layout and section composition, shapes, spacing, interaction patterns, and user experience. Adapt useful ideas to this project rather than copying a reference site. Their color palettes and branding are not references for this project.
 

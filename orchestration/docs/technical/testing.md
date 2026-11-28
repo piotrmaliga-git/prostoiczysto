@@ -23,7 +23,7 @@ Also set `i18nMissingTranslation` to `error` in `angular.json`. Prove the check 
 
 ## Accessibility and performance automation
 
-- Use `@axe-core/playwright` in a shared fixture with the `wcag2a`, `wcag2aa` and `wcag21aa` tags; any violation fails the test. Expose the suite as `npm run a11y`; it is a pull-request CI gate (see [Technical requirements](./technical-requirements.md#pull-requests)) and also runs locally at the Stage 3 and Stage 4 gates. Run it for `/pl` and `/en`, light and dark themes, mobile and desktop viewports, and with the mobile menu, a toast and the lightbox open. Exclusions need a written reason. Automated checks do not replace the manual keyboard, contrast and reduced-motion checks below.
+- Use `@axe-core/playwright` in a shared fixture with the `wcag2a`, `wcag2aa` and `wcag21aa` tags; any violation fails the test. Expose the suite as `npm run a11y`; it is a pull-request CI gate (see [Technical requirements](./technical-requirements.md#pull-requests)) and also runs locally at the Stage 3 and Stage 4 gates. Run it for `/pl` and `/en`, light and dark themes, mobile and desktop viewports, and with the mobile menu, a toast and the lightbox open. Exclusions need a reason recorded in the gate report, not in a code comment. Automated checks do not replace the manual keyboard, contrast and reduced-motion checks below.
 - In Stage 6, run `@lhci/cli` against the production build for both locales: accessibility and SEO at least 0.95, best practices at least 0.9, CLS at most 0.1; record performance as a warning until a baseline exists. Lighthouse is not a required pull-request gate unless the CI section is updated.
 
 ## Traceability
@@ -34,7 +34,7 @@ Also set `i18nMissingTranslation` to `error` in `angular.json`. Prove the check 
 | Direct route precedence | route test | `/pl` and `/en` with the opposite saved preference | |
 | Language switch | switcher and hash | full navigation, hash, `lang`, storage | |
 | Theme | service, toggle | reload persistence, no flash | axe both themes, mutation |
-| Navigation and mobile menu | open, close, Escape, link | keyboard flow | axe |
+| Navigation and mobile menu | open, close, Escape, link, active-section state and `aria-current` | keyboard flow, scrolling to each section highlights its link (including Contact), click sets active link | axe |
 | Machines, Pricing, Gallery, FAQ | content, links, alt text | section reachable and prerendered | `i18n:check` |
 | Contact | validation and states | Formspree mocked for success and error | mutation |
 | SSR and hydration | — | console and hydration listener | `ngh` markers in HTML |
@@ -53,7 +53,7 @@ Cover these behaviors:
 - Pricing cards, machine cards, external machine links, and placeholder rendering.
 - Gallery image alternatives and optional lightbox keyboard behavior.
 - FAQ native accordion behavior.
-- Contact form required fields, invalid values, loading state, success, and error notifications.
+- Contact form required fields, invalid values, loading state, success, and error notifications, including that notifications appear at the top center below the header and do not overlap the back-to-top button.
 - Back-to-top visibility and keyboard activation.
 - 404 route localization and return-home navigation.
 

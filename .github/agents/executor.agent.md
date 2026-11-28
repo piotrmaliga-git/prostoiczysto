@@ -36,7 +36,7 @@ During exploration and planning owned by Orchestrator, Executor should not ask t
 
 - Treat `README.md`, `orchestration/docs/product/`, and `orchestration/docs/technical/` as project sources of truth; project structure, product behavior, technical constraints, and tests have distinct authorities. Read `orchestration/docs/technical/architecture.md` for structure, `orchestration/docs/technical/technical-requirements.md` for implementation constraints, and `orchestration/docs/technical/testing.md` for test-related changes.
 - Do not invent or publish unconfirmed business facts. Preserve marked placeholders and report assumptions to Orchestrator.
-- When working on the Angular app, follow its documented standalone, OnPush, zoneless, SSR, hydration, accessibility, i18n, and responsive requirements.
+- When working on the Angular app, follow its documented standalone (`standalone: true` explicitly set on every component, directive, and pipe), OnPush, zoneless, SSR, hydration, accessibility, i18n, and responsive requirements.
 - Use Vitest for unit tests, Oxlint for linting, and Oxfmt for formatting. Do not add ESLint or Prettier.
 - Use `orchestration/docs/images/photo_ex.jpg` as the shared temporary source image for About, Machines, and Gallery unless the task explicitly changes this requirement.
 - Use npm and the configured project scripts for Node.js work. Do not assume the app or its scripts exist; inspect the workspace first.
@@ -46,6 +46,9 @@ During exploration and planning owned by Orchestrator, Executor should not ask t
 
 - Implement only the approved task. Do not start adjacent work or make product decisions.
 - Commit small and often using `commit-changes`: after each logical step that passes its focused checks (for example scaffold, config, one component, its tests), not only at the end of a task. Each commit must be one coherent change so the history reads step by step. Do not push.
+- Write no comments in code (TypeScript, templates, styles, scripts, configuration); use clear names instead, and remove comments produced by scaffolding or tools.
+- Keep component styles short; move long styles into the `src/styles/` folder as defined in the architecture document.
+- Do not declare constants, module-level variables, enums, interfaces, types, or translations in component or service files; put them in the matching `src/app/utils/` category folder.
 - Do not claim checks passed unless you ran them and observed successful output.
 
 ## Handoff back to Orchestrator

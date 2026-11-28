@@ -57,8 +57,8 @@ Quality gate (QG) = `npm run build`, `npm run lint`, `npm run format:check`, `np
 
 ### Stage 1 tasks
 
-1. **Scaffold:** non-interactive `ng new` flags (standalone, zoneless, SSR); pinned Node/npm in `.nvmrc`, `engines`, and `packageManager`. Check: build; `npm ci` from a clean clone; application files live at the repository root, with `.github/` and `orchestration/` preserved (use `ng new` into a temporary directory and move files if needed).
-2. **Tooling:** Oxlint, Oxfmt, Tailwind and scripts. Check lint and format; record what Oxlint/Oxfmt cover in Angular templates (`@if`, `@for`, `i18n`). Do not add ESLint or Prettier.
+1. **Scaffold:** non-interactive `ng new` flags (standalone, zoneless, SSR, `--prefix pic`); pinned Node/npm in `.nvmrc`, `engines`, and `packageManager`. Check: build; `npm ci` from a clean clone; application files live at the repository root, with `.github/` and `orchestration/` preserved (use `ng new` into a temporary directory and move files if needed).
+2. **Tooling:** Oxlint (with the `sort-imports` rule enabled as an error), Oxfmt, Tailwind, TypeScript path aliases (`@pages`, `@components`, `@shared`, `@routes`, `@service`, `@pipes`, `@utils`, `@environments`) and scripts. Check lint and format; prove an alias resolves in build, Vitest, and SSR; prove that an unsorted import fails lint; record what Oxlint/Oxfmt cover in Angular templates (`@if`, `@for`, `i18n`). Do not add ESLint or Prettier.
 3. **Test runners:** Vitest smoke test, Playwright config and smoke test. Spike Stryker (see [Testing](technical/testing.md#mutation-testing)) and record the command or its limits.
 4. **Hooks:** Husky pre-commit and commit-msg configured at the Git root (`.husky/` and `prepare` script in the root `package.json`). Prove on a temporary branch that a lint error is rejected, a non-conventional message is rejected, and a valid commit passes.
 5. **CI skeleton:** `.github/workflows/` pull-request workflow running from the repository root (`npm ci`, `cache-dependency-path: package-lock.json`) with build, lint, format check and unit tests as sequential gates. Each later stage adds its gate (`i18n:check` in Stage 2, `a11y` in Stage 3, E2E with the first E2E test, mutation in Stage 5); Stage 6 finalizes the full documented pipeline and Lighthouse. No deployment step.
@@ -103,7 +103,7 @@ SEO service and metadata, sitemap, robots, favicon; README (Formspree setup, hos
 Defaults chosen while the user was unavailable; change them here before the affected stage.
 
 - **Gate review:** Orchestrator plus an independent read-only review of the stage diff before a gate is declared passed.
-- **Placeholder marker:** non-final copy starts with `[PLACEHOLDER]` in each language; non-copy placeholders (URLs, email, social links) use constants named with a `PLACEHOLDER_` prefix and a comment.
+- **Placeholder marker:** non-final copy starts with `[PLACEHOLDER]` in each language; non-copy placeholders (URLs, email, social links) use constants named with a `PLACEHOLDER_` prefix (no comment; the prefix is the marker).
 - **Accessibility and performance automation, mutation tool, Vercel previews:** see [Testing](technical/testing.md) and [Technical requirements](technical/technical-requirements.md#preview-deployments).
 - **Production hosting:** undecided; no auto-deploy workflow without separate approval. Stage 2 stays host-agnostic: a generated root page plus `vercel.json` for previews, with the rewrite rules any other static host would need documented in the README.
 - **Definition of done:** a task is done only when each item is evidenced in the gate report (a skipped check means not done): acceptance criteria marked met/unmet; the quality gate passed; new behavior has a meaningful test and bug fixes a regression test; SSR safety (guarded browser APIs, `ngh` markers); i18n markers with Polish translated or `[PLACEHOLDER]`; accessibility (roles, keyboard, focus, reduced motion) checked for touched UI; dependency direction respected; no invented business facts; Orchestrator re-ran the checks and inspected the diff.
@@ -133,7 +133,7 @@ Outcome and reason:
 Acceptance criteria (observable):
 In scope (paths) / Out of scope:
 Source docs and findings (exact paths):
-Constraints: standalone, OnPush, zoneless, SSR/hydration safe, a11y, i18n markers, Vitest, Oxlint/Oxfmt, no ESLint/Prettier
+Constraints: standalone (`standalone: true` explicit), OnPush, zoneless, SSR/hydration safe, a11y, i18n markers, Vitest, Oxlint/Oxfmt, no ESLint/Prettier
 Checks to run (exact commands) and known baseline:
 Confirmed decisions / Unresolved questions (do not guess):
 Correction cycle: n of 2
