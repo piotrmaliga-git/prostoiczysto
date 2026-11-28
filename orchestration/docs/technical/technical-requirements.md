@@ -22,6 +22,16 @@ Unless stated otherwise, application paths in this document are relative to the 
 - Use Angular's built-in compile-time i18n with `@angular/localize`. Do not add Transloco or another runtime translation library.
 - Use Vitest for unit/component tests and Playwright for E2E tests; see [Testing](./testing.md).
 - Follow Angular conventions and [Project architecture](./architecture.md). Run application commands from the repository root.
+- Use TypeScript path aliases defined in `tsconfig.json` (`compilerOptions.paths`, with `baseUrl` set to `src`), one per top-level folder under `src/app/`, and import through them instead of deep relative paths:
+  - `@pages/*` -> `app/pages/*`
+  - `@components/*` -> `app/components/*`
+  - `@shared/*` -> `app/shared/*`
+  - `@routes/*` -> `app/routes/*`
+  - `@service/*` -> `app/service/*`
+  - `@pipes/*` -> `app/pipes/*`
+  - `@utils/*` -> `app/utils/*` (for example `@utils/constants/...`, `@utils/enums/...`, `@utils/interfaces/...`, `@utils/translations/...`, `@utils/types/...`)
+  - `@environments/*` -> `environments/*`
+- Do not define an alias named `@types`, because it collides with the `@types/*` scope of installed type packages. Do not use `../` imports that leave the current feature folder; same-folder `./` imports are allowed. Keep the aliases consistent in `tsconfig.app.json`, `tsconfig.spec.json`, the Vitest configuration, and the Playwright configuration where those tools import application code; verify the build, tests, and SSR server resolve them.
 - Use Oxlint for linting and Oxfmt for formatting. They are separate Oxc tools: `npm run lint` runs `oxlint`, and `npm run format:check` runs `oxfmt --check`. Do not install or configure ESLint or Prettier.
 - Enable Oxlint's `sort-imports` rule as an error in the Oxlint configuration so imports are properly sorted. Configure it for sorting only: `ignoreCase: true`, `allowSeparatedGroups: false`, and no blank lines or comment-delimited groups between imports; sort import declarations and the named members within each import alphabetically. Verify at scaffold time that the installed Oxlint version supports the rule and options, and record the exact configuration in the Stage 1 gate report; the lint gate must fail on an unsorted import.
 - Guard browser-only API calls (`localStorage`, `window`, `document`, `matchMedia`, `IntersectionObserver`) with `isPlatformBrowser` or `afterNextRender`, so SSR/prerender does not break.

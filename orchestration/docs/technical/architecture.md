@@ -128,6 +128,7 @@ The exact scaffold may place SSR and server configuration files in additional An
   - `interfaces/` for object contracts.
   - `translations/` for code-based localization helpers and messages.
   - `types/` for type aliases, unions, and other type declarations.
+- Use TypeScript path aliases (`@pages`, `@components`, `@shared`, `@routes`, `@service`, `@pipes`, `@utils`, `@environments`) as defined in [Technical requirements](./technical-requirements.md) instead of deep relative imports.
 - Keep each concern in a descriptive, dedicated file. Component and service files must not declare constants, module-level variables, enums, interfaces, types, or translations; they import them from here.
 - Organize files inside each category folder by feature or topic, and keep utilities free of DOM and injectable-service dependencies.
 
