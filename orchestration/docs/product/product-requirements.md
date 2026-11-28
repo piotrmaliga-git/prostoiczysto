@@ -5,7 +5,7 @@ This document defines what the Prosto i Czysto landing page must contain and how
 ## Business and audience
 
 - Business: vinyl record cleaning and flattening warped records.
-- Brand: **Prosto i Czysto**.
+- Brand: **Prosto i Czysto** (shown as the uppercase wordmark `PROSTO I CZYSTO` per [Design and assets](./design-and-assets.md); the source text stays in normal case).
 - Primary audience and language: Polish; English is the second language.
 - During implementation, developer-facing source text and technical identifiers must remain in English.
 - Use English as the source locale for Angular's built-in i18n. Mark customer-facing template text for extraction and use `$localize` for localized TypeScript strings; provide Polish translations in the XLIFF catalog.
