@@ -34,7 +34,7 @@ Also set `i18nMissingTranslation` to `error` in `angular.json`. Prove the check 
 | Direct route precedence | route test | `/pl` and `/en` with the opposite saved preference | |
 | Language switch | switcher and hash | full navigation, hash, `lang`, storage | |
 | Theme | service, toggle | reload persistence, no flash | axe both themes, mutation |
-| Navigation and mobile menu | open, close, Escape, link | keyboard flow | axe |
+| Navigation and mobile menu | open, close, Escape, link, active-section state and `aria-current` | keyboard flow, scrolling to each section highlights its link (including Contact), click sets active link | axe |
 | Machines, Pricing, Gallery, FAQ | content, links, alt text | section reachable and prerendered | `i18n:check` |
 | Contact | validation and states | Formspree mocked for success and error | mutation |
 | SSR and hydration | — | console and hydration listener | `ngh` markers in HTML |

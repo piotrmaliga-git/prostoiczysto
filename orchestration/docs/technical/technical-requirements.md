@@ -88,6 +88,14 @@ Rules:
 - `ngSkipHydration` is a last resort; target zero uses. Document any use and how to remove it in the README.
 - Set title, meta, canonical, hreflang, and JSON-LD through Angular `Title`/`Meta` services or an SEO service during SSR, not template `innerHTML`.
 
+### Active navigation section
+
+- Determine the active section with a single `IntersectionObserver` over the `<section id="...">` elements, created only in the browser (`afterNextRender`) and disconnected on destroy. Use a root margin that accounts for the sticky header height so a section becomes active when it occupies the area just below the header.
+- Keep the active id in a signal. The server and first client render have no active link, so hydration output stays identical; the state changes only after hydration.
+- Bind `aria-current="true"` and an active CSS class on the matching link. Style the active state in both themes with sufficient contrast and a non-color cue.
+- Clicking a link sets the active link immediately; the observer must not make it flicker through intermediate sections during smooth scrolling. Under `prefers-reduced-motion`, the behavior is the same without animation.
+- Contact, as the last section, must become active when it is reached even if it is shorter than the viewport.
+
 ### Circular utility buttons
 
 The language switcher, the theme mode switcher, and the back-to-top (scroll to top) button are circular icon buttons:

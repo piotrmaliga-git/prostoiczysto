@@ -35,6 +35,7 @@ Keep the section order below. It follows the intended landing-page flow: hook, i
 
 1. **Sticky header and hero**
    - Navigation links smooth-scroll to sections.
+   - Active-section highlighting: the navigation link of the section currently in view (for example Contact) is visually highlighted and exposes `aria-current="true"`; only one link is active at a time and none is active while the hero is in view. Applies to the desktop navigation and the mobile menu. Highlighting follows both scrolling and link clicks, and the highlight is not conveyed by color alone (also use weight or an underline).
    - Accessible mobile hamburger menu; close it on link click and Escape.
    - Language switcher and theme toggle.
    - Primary CTA scrolls to Contact; secondary CTA scrolls to Pricing.
@@ -114,5 +115,6 @@ All kit components must follow the hydration-safe rules in [Technical requiremen
 
 ### Back to top and responsive behavior
 
+- The language switcher, theme toggle, and back-to-top button are circular buttons (see Circular utility buttons in the technical requirements).
 - Fixed bottom-right back-to-top button appears after scrolling past the end of About; it smooth-scrolls and is keyboard accessible.
 - Design mobile-first and work across screen sizes.
