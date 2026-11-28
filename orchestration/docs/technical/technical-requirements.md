@@ -24,7 +24,7 @@ Unless stated otherwise, application paths in this document are relative to the 
 - Follow Angular conventions and [Project architecture](./architecture.md). Run application commands from the repository root.
 - Use Oxlint for linting and Oxfmt for formatting. They are separate Oxc tools: `npm run lint` runs `oxlint`, and `npm run format:check` runs `oxfmt --check`. Do not install or configure ESLint or Prettier.
 - Guard browser-only API calls (`localStorage`, `window`, `document`, `matchMedia`, `IntersectionObserver`) with `isPlatformBrowser` or `afterNextRender`, so SSR/prerender does not break.
-- Do not use `ng new` interactive prompts; pass all flags explicitly for a reproducible scaffold.
+- Do not use `ng new` interactive prompts; pass all flags explicitly for a reproducible scaffold, including `--prefix pic` so the default `app` selector prefix is replaced by `pic`.
 
 ## Architecture and responsibility boundaries
 

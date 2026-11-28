@@ -105,6 +105,7 @@ The exact scaffold may place SSR and server configuration files in additional An
 - Required controls are Button, Modal, Toast/Notification, Card, SectionHeading, FormField, Icon, and Accordion.
 - Components must support `data-testid`, accessible defaults, and hydration-safe rendering.
 - Every shared component uses the `shared-` selector prefix (for example `shared-button`, `shared-modal`, `shared-toast`, `shared-icon`), and its class name carries the same prefix (`SharedButtonComponent`). Enforce the selector prefix with a lint rule so non-shared components cannot use it and shared components cannot omit it.
+- All other components (pages and feature components) use the `pic` selector prefix instead of Angular's default `app` (for example `pic-header`, `pic-hero`, `pic-contact`). Set it as the project prefix in `angular.json` (`"prefix": "pic"`), and pass `--prefix pic` to `ng new` so generated components use it. No `app-` selectors remain except the root component if the CLI requires it; set that to `pic-root`.
 
 - Contains route definitions, route guards or resolvers, and lazy-loading configuration.
 - Contains route-level metadata and redirects for `/`, `/pl`, `/en`, and `**`.
