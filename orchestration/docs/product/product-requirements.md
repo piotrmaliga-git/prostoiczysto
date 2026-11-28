@@ -79,7 +79,7 @@ There is no existing design-system library. Build a small internal kit in `src/a
 
 - Button: primary, secondary, and ghost variants; sizes; loading/disabled states; optional `<a>` rendering.
 - Modal: focus trap, Escape to close, focus returns to trigger; reused by the gallery lightbox.
-- Toast/Notification: service-driven, `role="status"` / `role="alert"`, auto-dismiss.
+- Toast/Notification: service-driven, `role="status"` / `role="alert"`, auto-dismiss. Show it at the top center of the viewport, just below the sticky header, never in the bottom-right corner, which is reserved for the back-to-top button. It must not cover the header, the language or theme buttons, or the mobile menu, and it stays fully visible on mobile viewports (respect safe-area insets). Errors do not auto-dismiss until the user closes them or the problem is resolved.
 - Card.
 - SectionHeading.
 - FormField: label, control, error, and `aria-describedby`.

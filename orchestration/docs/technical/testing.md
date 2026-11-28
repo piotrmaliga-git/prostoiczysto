@@ -53,7 +53,7 @@ Cover these behaviors:
 - Pricing cards, machine cards, external machine links, and placeholder rendering.
 - Gallery image alternatives and optional lightbox keyboard behavior.
 - FAQ native accordion behavior.
-- Contact form required fields, invalid values, loading state, success, and error notifications.
+- Contact form required fields, invalid values, loading state, success, and error notifications, including that notifications appear at the top center below the header and do not overlap the back-to-top button.
 - Back-to-top visibility and keyboard activation.
 - 404 route localization and return-home navigation.
 
