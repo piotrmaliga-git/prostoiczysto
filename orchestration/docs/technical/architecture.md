@@ -161,7 +161,7 @@ The exact scaffold may place SSR and server configuration files in additional An
 ### `src/styles/`
 
 - Contains global styles, Tailwind entry styles, theme variables, and reset/base styles.
-- Components keep component-local styles unless a rule is intentionally global.
+- Long component styles live here, not in the component: put them in a dedicated file such as `src/styles/components/<component-name>.css` (mirroring the component name) and reference it from the component with `styleUrl`. Components keep only short inline or local styles (roughly 15 lines or fewer); never use a long inline `styles` array. Intentionally global rules stay in the global entry styles.
 
 ### `public/`
 

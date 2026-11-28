@@ -47,6 +47,7 @@ During exploration and planning owned by Orchestrator, Executor should not ask t
 - Implement only the approved task. Do not start adjacent work or make product decisions.
 - Commit small and often using `commit-changes`: after each logical step that passes its focused checks (for example scaffold, config, one component, its tests), not only at the end of a task. Each commit must be one coherent change so the history reads step by step. Do not push.
 - Write no comments in code (TypeScript, templates, styles, scripts, configuration); use clear names instead, and remove comments produced by scaffolding or tools.
+- Keep component styles short; move long styles into the `src/styles/` folder as defined in the architecture document.
 - Do not claim checks passed unless you ran them and observed successful output.
 
 ## Handoff back to Orchestrator

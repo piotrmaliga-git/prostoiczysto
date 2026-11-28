@@ -18,6 +18,7 @@ Unless stated otherwise, application paths in this document are relative to the 
 - Angular hydration is required. Use incremental hydration selectively, as described below.
 - Use lazy-loaded routes.
 - Use the latest stable Tailwind CSS at scaffold time plus CSS variables for theming.
+- Do not write long styles inside a component. Move them to the `src/styles/` folder as defined in [Project architecture](./architecture.md); keep only short rules local to a component.
 - Use Angular's built-in compile-time i18n with `@angular/localize`. Do not add Transloco or another runtime translation library.
 - Use Vitest for unit/component tests and Playwright for E2E tests; see [Testing](./testing.md).
 - Follow Angular conventions and [Project architecture](./architecture.md). Run application commands from the repository root.
