@@ -8,7 +8,7 @@ This document defines what the Prosto i Czysto landing page must contain and how
 - Brand: **Prosto i Czysto** (shown as the uppercase wordmark `PROSTO I CZYSTO` per [Design and assets](./design-and-assets.md); the source text stays in normal case).
 - Primary audience and language: Polish; English is the second language.
 - During implementation, developer-facing source text and technical identifiers must remain in English.
-- Use English as the source locale for Angular's built-in i18n. Mark customer-facing template text for extraction and use `$localize` for localized TypeScript strings; provide Polish translations in the XLIFF catalog.
+- Use English as the source locale for Angular's built-in i18n for application-owned UI labels and messages. Mark template text for extraction and use `$localize` for localized TypeScript strings; provide Polish translations in the XLIFF catalog. Editable content is localized in Sanity instead.
 - Do not ship untranslated English customer-facing copy on `/pl`, or untranslated Polish customer-facing copy on `/en`.
 - Use clearly marked Lorem ipsum-style placeholders in Polish and English for all customer-facing marketing copy, including hero and section text, descriptions, and FAQ questions and answers. Do not invent final marketing wording.
 - Keep supplied facts accurate, including business and machine names, prices, and form requirements. Functional UI labels and accessibility text must be clear and translated.
@@ -50,7 +50,7 @@ Keep the section order below. It follows the intended landing-page flow: hook, i
      - HumminGuru Water Dispenser (simplifies refilling water from the tank to the basin); no product URL supplied, so use a clearly marked placeholder constant.
    - Flattening:
      - ORB DF-01iA+ high-end vinyl record flattener; no product URL supplied, so use a clearly marked placeholder constant.
-   - Keep machine names, URLs, and image paths in one constants file.
+   - Keep machine names and URLs in one constants file; manage editable descriptions and images in Sanity.
    - External links use `target="_blank"` and `rel="noopener noreferrer"`. Render no link when a card has no URL.
    - Add Machines to navigation, translations, and JSON-LD/sitemap where relevant.
 4. **Gallery**
@@ -59,14 +59,14 @@ Keep the section order below. It follows the intended landing-page flow: hook, i
    - An optional lightbox may use the shared Modal and must support Escape, arrow-key navigation, focus trapping, and focus return to the trigger.
    - Gallery intentionally precedes Pricing: show results first, then price.
 5. **Pricing**
-   - Two cards: cleaning and flattening. There is no combo plan. Prices are per record, in PLN:
+   - Two cards: cleaning and flattening. There is no combo plan. Initial prices per record, in PLN, are:
      - Cleaning: **5 zł**
      - Flattening: **30 zł**
    - Each card has a CTA that scrolls to Contact.
 6. **FAQ**
    - Accessible accordion with six clearly marked placeholder question/answer pairs in both languages. Cover service time, eligible records, suitable warps, handover or shipping, larger-batch discounts, and risks or guarantees.
    - Use the shared Accordion built on native `<details>`/`<summary>`. Only one open item at a time is optional.
-   - Mark each FAQ question and answer for Angular i18n extraction and translate it in the Polish XLIFF catalog. Do not duplicate translated text or translation keys in a TypeScript constants file.
+   - Manage each FAQ question and answer in Sanity in both languages; do not duplicate this content in Angular i18n catalogs or TypeScript constants.
    - Add FAQ to navigation and translations; an `FAQPage` JSON-LD block is optional.
 7. **Contact**
    - Form fields: name, email, message.
@@ -91,9 +91,15 @@ All kit components must follow the hydration-safe rules in [Technical requiremen
 
 ## Visitor-facing features
 
+### Content management
+
+- Use Sanity Studio as a trial CMS so the owner can edit and publish hero and section copy, machine descriptions and photos, gallery images and alt text, prices, and FAQ entries without editing code.
+- Enter content separately in Polish and English; publishing does not translate it automatically. Start with the specified placeholders and prices, and allow the owner to update them.
+- Published edits appear on the website after a successful rebuild and deployment, not instantly. Preview and production publishing depend on the eventual hosting setup.
+
 ### Internationalization
 
-- Use Angular's built-in compile-time i18n, with English as the source locale and Polish as a translated locale. Do not add a runtime translation library.
+- Use Angular's built-in compile-time i18n for application-owned UI, with English as the source locale and Polish as a translated locale. Sanity supplies the localized editable content. Do not add a runtime translation library.
 - Build and prerender separate localized outputs at `/en` and `/pl`; the language switcher navigates to the other output with a full document load.
 - Language is determined by the URL (`/pl`, `/en`); `/` chooses automatically as specified above.
 - Save the selected language in `localStorage`.

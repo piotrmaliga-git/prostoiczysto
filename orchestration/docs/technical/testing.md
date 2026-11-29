@@ -27,6 +27,12 @@ Provide `npm run i18n:check` (a dependency-free Node script) that:
 
 Also set `i18nMissingTranslation` to `error` in `angular.json`. Prove the check with a negative test (removing one Polish unit must fail it) and unit-test the parser against fixture XLIFF files.
 
+## Sanity content verification
+
+- Use deterministic fixtures to test content mapping, required Polish and English fields, numeric prices, image alt text, and rejection of missing or invalid content. Keep Angular XLIFF validation for application-owned UI messages.
+- Build and prerender both locales from one fixture snapshot; verify edited content and prices appear in the correct locale and hydration has no mismatch. Test that a failed CMS fetch or invalid snapshot fails the content build instead of silently publishing fallback data.
+- Once hosting and publishing are approved, verify an authenticated published-content webhook triggers a rebuild and that failed builds leave the previous deployment intact.
+
 ## Accessibility and performance automation
 
 - Use `@axe-core/playwright` in a shared fixture with the `wcag2a`, `wcag2aa` and `wcag21aa` tags; any violation fails the test. Expose the suite as `npm run a11y`; it is a pull-request CI gate (see [Technical requirements](./technical-requirements.md#pull-requests)) and also runs locally at the Stage 3 and Stage 4 gates. Run it for `/pl` and `/en`, light and dark themes, mobile and desktop viewports, and with the mobile menu, a toast and the lightbox open. Exclusions need a reason recorded in the gate report, not in a code comment. Automated checks do not replace the manual keyboard, contrast and reduced-motion checks below.
@@ -41,7 +47,7 @@ Also set `i18nMissingTranslation` to `error` in `angular.json`. Prove the check 
 | Language switch | switcher and hash | full navigation, hash, `lang`, storage | |
 | Theme | service, toggle | reload persistence, no flash | axe both themes, mutation |
 | Navigation and mobile menu | open, close, Escape, link, active-section state and `aria-current` | keyboard flow, scrolling to each section highlights its link (including Contact), click sets active link | axe |
-| Machines, Pricing, Gallery, FAQ | content, links, alt text | section reachable and prerendered | `i18n:check` |
+| Machines, Pricing, Gallery, FAQ | content, links, alt text | section reachable and prerendered | Sanity content validation; `i18n:check` for UI labels |
 | Contact | validation and states | Formspree mocked for success and error | mutation |
 | SSR and hydration | — | console and hydration listener | `ngh` markers in HTML |
 | SEO | SEO service | metadata per locale | sitemap, robots, Lighthouse |

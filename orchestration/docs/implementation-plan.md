@@ -70,6 +70,7 @@ Quality gate (QG) = `npm run build`, `npm run lint`, `npm run format:check`, `np
 3. **Localized 404:** lazy `**` route; one 404 per locale and a Polish fallback.
 4. **i18n tooling:** `i18n:extract` and `i18n:check` (see [Testing](technical/testing.md#translation-validation)).
 5. **Hydration baseline:** a shared Playwright fixture failing on console errors, hydration warnings and NG0506; prove it fails on a forced error.
+6. **Sanity CMS trial:** define the bilingual content schema, use a validated published-content snapshot for both prerendering and hydration, and test with deterministic fixtures. Record the owner-managed project setup as a prerequisite; production publishing requires approved hosting and deployment.
 
 ### Stage 3 tasks
 
@@ -81,7 +82,7 @@ Quality gate (QG) = `npm run build`, `npm run lint`, `npm run format:check`, `np
 ### Stage 4 tasks (each group has its own mini-gate)
 
 - **4A Header and Hero:** navigation order, smooth scroll, mobile menu, language switcher, theme toggle, skip link, CSS-only record animation.
-- **4B About and Machines:** machine data in one constants file; external link attributes; no link without a URL.
+- **4B About and Machines:** machine names and URLs in one constants file, editable descriptions and images in Sanity; external link attributes; no link without a URL.
 - **4C Gallery and Pricing:** responsive lazy images with translated alt text; 5 zł and 30 zł; two pricing cards only, no combo; lightbox per open question 2.
 - **4D FAQ and Footer:** six placeholder pairs per language in native `<details>`; placeholder social links.
 

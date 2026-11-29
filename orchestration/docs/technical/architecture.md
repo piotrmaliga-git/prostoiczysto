@@ -137,7 +137,7 @@ The exact scaffold may place SSR and server configuration files in additional An
 - Contains pure translation helpers, localized constants, and locale-specific mappings needed by TypeScript code.
 - Keep `$localize` messages and translation-selection logic out of component logic; components should consume helpers from this folder when they need code-generated localized text.
 - Keep helpers free of component state, DOM access, and injectable services.
-- Static template copy stays in templates marked with Angular `i18n`; do not move it into utilities just to translate it.
+- Application-owned static template copy stays in templates marked with Angular `i18n`; editable localized content comes from Sanity rather than utilities or XLIFF.
 
 ### `src/assets/`
 
@@ -182,7 +182,7 @@ The exact scaffold may place SSR and server configuration files in additional An
 - Shared UI must not import from pages or feature components.
 - Services must not import shared UI or page components unless a service is explicitly browser-behavior-specific and otherwise remains decoupled.
 - Pipes and utilities must remain independent of page and component state.
-- Keep nonlocalized product facts and machine data in one constants/data source. Mark visitor-facing copy with Angular i18n in templates or `$localize` in TypeScript, and do not duplicate it across components.
+- Keep noneditable product facts and machine names and URLs in one constants/data source. Sanity is the source of editable content; application-owned UI copy uses Angular i18n in templates or `$localize` in TypeScript. Do not duplicate content across components.
 - XLIFF translation catalogs contain public translated messages only; never put environment secrets or deployment configuration in them.
 
 ## Application state and configuration
@@ -192,4 +192,4 @@ The exact scaffold may place SSR and server configuration files in additional An
 - Root `/` language resolution may read `localStorage` and `navigator.language`, but SSR and prerender must not assume those browser APIs exist.
 - The language switch and theme toggle are the only visitor preferences that require persistence; both must have safe fallbacks.
 - The Formspree endpoint belongs in environment configuration and is never hard-coded in a component.
-- Machine names, URLs, and image paths must be maintained in one data/constants source rather than duplicated in component markup. Localized copy belongs in Angular i18n messages.
+- Machine names and URLs must be maintained in one data/constants source rather than duplicated in component markup. Editable descriptions, images, prices, and FAQ content come from the Sanity build snapshot; application-owned UI messages belong in Angular i18n.
