@@ -25,6 +25,7 @@ Apply the business-card palette consistently across both themes, maintaining acc
 
 - Vinyl motifs: record grooves, a slowly rotating record in the hero (CSS animation), and subtle label-like circular elements.
 - Consider bold editorial typography (strong display font plus clean sans body), generous spacing, and large imagery where it fits the brand and page structure.
+- Use a third-party font library (Fontsource) for the chosen typefaces; choose fonts and weights during design implementation and verify Polish and English character support.
 - Subtle, smooth scroll-triggered reveals, restrained hover and menu transitions.
 - Keep motion polished but not distracting; avoid effects that harm performance or cause layout shifts.
 - Reduce or disable nonessential motion under `prefers-reduced-motion`.

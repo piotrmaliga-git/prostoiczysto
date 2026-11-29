@@ -73,7 +73,7 @@ Quality gate (QG) = `npm run build`, `npm run lint`, `npm run format:check`, `np
 
 ### Stage 3 tasks
 
-1. **Tokens and themes:** CSS variables from the business-card palette, deliberately designed light and dark, inline no-flash script touching only `<html>`. Check reload with a persisted theme and AA contrast.
+1. **Tokens and themes:** CSS variables from the business-card palette, deliberately designed light and dark, inline no-flash script touching only `<html>`; select and bundle Fontsource typefaces. Check reload with a persisted theme, AA contrast, and font loading for Polish and English.
 2. **Theme service:** signals-based, SSR-safe, `aria-pressed`. Unit tests for system default, persisted preference, toggle.
 3. **UI kit** in this order: Button, Card, SectionHeading, Icon, FormField, Accordion, Toast, Modal. One spec per control; Modal covers focus trap, Escape and focus return; Toast covers roles.
 4. **Dependency rules:** a lint or script check that `shared/ui` imports nothing from pages or components; prove it fails on a violating import.
