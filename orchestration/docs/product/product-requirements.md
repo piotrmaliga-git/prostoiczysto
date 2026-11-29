@@ -106,6 +106,13 @@ All kit components must follow the hydration-safe rules in [Technical requiremen
 - Prevent a flash of the wrong theme with a small inline script in `index.html` that sets the theme attribute on `<html>` before first paint. Keep it SSR- and hydration-safe.
 - Meet WCAG AA contrast in both themes.
 
+### Style comparison
+
+- During implementation, provide three complete visual alternatives labeled **Style 1**, **Style 2**, and **Style 3** so the owner can compare them and choose one after implementation.
+- Include a temporary development-only control to switch between the styles. Do not expose it in production.
+- All three styles use the same content, section order, functionality, responsive behavior, and accessibility requirements. They differ only in visual treatment.
+- Keep all three alternatives until the owner selects one. After selection, remove the unchosen styles and the temporary control.
+
 ### Contact form
 
 - Submit to Formspree.

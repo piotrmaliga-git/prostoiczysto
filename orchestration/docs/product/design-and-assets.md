@@ -30,6 +30,13 @@ Apply the business-card palette consistently across both themes, maintaining acc
 - Reduce or disable nonessential motion under `prefers-reduced-motion`.
 - Design both themes deliberately; the light theme should not be a simple inversion of the dark theme.
 
+## Temporary style alternatives
+
+- Create three complete visual alternatives labeled **Style 1**, **Style 2**, and **Style 3** for owner review after implementation.
+- Make the alternatives clearly distinguishable through choices such as layout composition, typography, spacing, and decorative treatment. Keep the business-card palette, brand identity, page content, section order, and behavior consistent across them.
+- Provide a temporary development-only control to preview each style. Keep it out of production builds and remove it, along with the two unchosen alternatives, after the owner selects a style.
+- Design every alternative for both light and dark themes, mobile and desktop sizes, and the same accessibility requirements.
+
 ## Secondary inspiration
 
 Links may not open; use the notes above if they do not:

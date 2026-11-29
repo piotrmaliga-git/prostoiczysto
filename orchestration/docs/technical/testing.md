@@ -39,6 +39,7 @@ Also set `i18nMissingTranslation` to `error` in `angular.json`. Prove the check 
 | Contact | validation and states | Formspree mocked for success and error | mutation |
 | SSR and hydration | — | console and hydration listener | `ngh` markers in HTML |
 | SEO | SEO service | metadata per locale | sitemap, robots, Lighthouse |
+| Temporary style alternatives | style selection | preview Style 1, Style 2, and Style 3 in both themes and viewport sizes | same content, behavior, and accessibility |
 ## Unit and component acceptance tests
 
 Cover these behaviors:
@@ -97,6 +98,7 @@ Verify:
 - The site has no hydration mismatch, console warning, or application stability error.
 - Keyboard focus and visible focus states work for navigation, FAQ, modal/lightbox, and form controls.
 - WCAG AA contrast and reduced-motion behavior are visually checked in dark and light themes.
+- While the temporary alternatives exist, verify Style 1, Style 2, and Style 3 in both themes on mobile and desktop, and confirm the preview control is absent from production builds.
 
 ## Hydration checks
 
