@@ -10,6 +10,12 @@ Review surviving mutants: add or improve tests for observable behavior that shou
 
 Tooling: evaluate Stryker with the Vitest runner in a time-boxed Stage 1 spike (`@stryker-mutator/core`, `@stryker-mutator/vitest-runner`, `stryker.config.json` with `testRunner: "vitest"`, `coverageAnalysis: "perTest"`, `mutate` limited to the language resolver, theme service and form validation; script `npm run mutation`). Use a plain Vitest config for mutation if the Angular unit-test builder is used for `npm test`. If it cannot run with zoneless component tests, restrict mutation to pure utilities and services and record the limitation. Ignore Stryker output folders in Git. Mutation runs as a pull-request CI gate after the unit tests (see [Technical requirements](./technical-requirements.md#pull-requests)) and at the Stage 5 gate. Keep it fast by limiting `mutate` to the critical files and using `--incremental` where supported.
 
+Validate the integration rather than assuming a successful Stryker exit proves test quality:
+
+- In the Stage 1 spike, use a small behavior-bearing example with a focused Vitest test. Verify the unmodified test passes, then introduce a deliberate behavior change in a disposable copy and verify that the test fails. Restore the original and confirm Stryker reports a corresponding mutant as killed by that test. Record the commands and results.
+- As each critical feature is added, verify the mutation configuration selects its real source and tests, and inspect the report for generated mutants, killed mutants, survivors, and no-coverage results. Do not treat an empty target, zero executed tests, a failed initial test run, or a runner error as a successful validation. Review survivors and no-coverage results; improve meaningful behavioral tests or document why a mutant is equivalent or non-actionable.
+- Prove that a deliberately failing initial test makes `npm run mutation` and its CI gate fail. When using incremental results, verify changes to tests and configuration invalidate affected results; otherwise run without incremental caching. Record any targets excluded by the zoneless fallback and do not claim those component tests were mutation-validated.
+
 ## Zoneless verification
 
 - Confirm the client, server, and test configurations are zoneless and do not load `zone.js` or `zone.js/testing`; check the built browser output as well as configuration and dependencies.
@@ -36,7 +42,8 @@ Also set `i18nMissingTranslation` to `error` in `angular.json`. Prove the check 
 ## Accessibility and performance automation
 
 - Use `@axe-core/playwright` in a shared fixture with the `wcag2a`, `wcag2aa` and `wcag21aa` tags; any violation fails the test. Expose the suite as `npm run a11y`; it is a pull-request CI gate (see [Technical requirements](./technical-requirements.md#pull-requests)) and also runs locally at the Stage 3 and Stage 4 gates. Run it for `/pl` and `/en`, light and dark themes, mobile and desktop viewports, and with the mobile menu, a toast and the lightbox open. Exclusions need a reason recorded in the gate report, not in a code comment. Automated checks do not replace the manual keyboard, contrast and reduced-motion checks below.
-- In Stage 6, run `@lhci/cli` against the production build for both locales: accessibility and SEO at least 0.95, best practices at least 0.9, CLS at most 0.1; record performance as a warning until a baseline exists. Lighthouse is not a required pull-request gate unless the CI section is updated.
+- In Stage 6, make `@lhci/cli` a required pull-request gate against the production build served over HTTP for both `/pl` and `/en`. For each locale, assert accessibility and SEO at least 0.95, best practices at least 0.9, and CLS at most 0.1; report performance as a warning until a baseline exists. Collect three runs per locale and configure the aggregation explicitly; retain the reports for both locales even when an assertion fails.
+- Verify the gate itself: a deliberately unreachable locale and a deliberately impossible assertion must each fail the check. Restore the real configuration and verify both locale reports identify the intended production pages. A server, collection, or missing-report error must fail the gate rather than produce a passing result.
 
 ## Traceability
 
