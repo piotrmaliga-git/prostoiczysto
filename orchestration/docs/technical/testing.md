@@ -10,6 +10,12 @@ Review surviving mutants: add or improve tests for observable behavior that shou
 
 Tooling: evaluate Stryker with the Vitest runner in a time-boxed Stage 1 spike (`@stryker-mutator/core`, `@stryker-mutator/vitest-runner`, `stryker.config.json` with `testRunner: "vitest"`, `coverageAnalysis: "perTest"`, `mutate` limited to the language resolver, theme service and form validation; script `npm run mutation`). Use a plain Vitest config for mutation if the Angular unit-test builder is used for `npm test`. If it cannot run with zoneless component tests, restrict mutation to pure utilities and services and record the limitation. Ignore Stryker output folders in Git. Mutation runs as a pull-request CI gate after the unit tests (see [Technical requirements](./technical-requirements.md#pull-requests)) and at the Stage 5 gate. Keep it fast by limiting `mutate` to the critical files and using `--incremental` where supported.
 
+## Zoneless verification
+
+- Confirm the client, server, and test configurations are zoneless and do not load `zone.js` or `zone.js/testing`; check the built browser output as well as configuration and dependencies.
+- In zoneless component tests, verify asynchronous updates become visible through Angular's normal scheduling (for example, await `fixture.whenStable()` after an update rather than forcing `fixture.detectChanges()` afterward). Cover reactive form validation and submission states, as well as another asynchronous UI update.
+- Verify SSR waits for any custom render-critical asynchronous work and that prerendered pages hydrate without mismatches or stability errors. Do not add artificial pending work to production solely for this test.
+
 ## Translation validation
 
 Provide `npm run i18n:check` (a dependency-free Node script) that:
