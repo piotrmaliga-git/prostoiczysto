@@ -138,6 +138,16 @@ GitHub Actions workflows must use the exact Node.js and npm versions recorded in
 
 Run gates sequentially: a gate starts only after the previous gate passes, and any failure stops the pipeline.
 
+### Workflow readability
+
+- Give every workflow a clear `name` and a short comment-free description of its purpose through descriptive naming: the workflow `name` states what it checks (for example `PR Frontend check`), and `run-name` may add the pull request or branch context.
+- Give every job a human-readable `name` (for example `Build`, `Lint & format`, `Check translations`, `Unit tests`, `E2E tests`, `Mutation tests`) and chain jobs with `needs` in the gate order above.
+- Give every step a descriptive `name` that states what it does (for example `Checkout repository`, `Setup Node.js`, `Install dependencies`, `Install Playwright browser`); never leave a step unnamed, including steps with `run` or `uses`.
+- Name multi-line script steps by their intent (for example `Check duplicate translation keys (XLF)`). Move scripts longer than a few lines into a file under `scripts/` and call it from the step, so the workflow stays readable.
+- Set `defaults.run.working-directory` once per job instead of repeating paths, and keep the Node.js version, cache settings, and setup steps identical across jobs; extract repeated setup into a composite action under `.github/actions/` when it is used by more than two jobs.
+- Allow manual runs with `workflow_dispatch` alongside the `pull_request` trigger.
+- Workflow files are YAML configuration: the no-comments rule applies, so readability comes from names, not comments.
+
 ### Local Git hooks
 
 When the application and package manifest are scaffolded, configure Husky (`.husky/` at the repository root) to install Git hooks from the root package. The `pre-commit` hook must run `npm run lint` and `npm run format:check`, blocking the commit if either fails. Formatting is checked, not automatically changed.
