@@ -104,8 +104,8 @@ The exact scaffold may place SSR and server configuration files in additional An
 - Contains reusable, standalone (`standalone: true` set explicitly), OnPush presentation controls with no product-specific copy.
 - Required controls are Button, Modal, Toast/Notification, Card, SectionHeading, FormField, Icon, and Accordion.
 - Components must support `data-testid`, accessible defaults, and hydration-safe rendering.
-- Every shared component uses the `shared-` selector prefix (for example `shared-button`, `shared-modal`, `shared-toast`, `shared-icon`), and its class name carries the same prefix (`SharedButtonComponent`). Enforce the selector prefix with a lint rule so non-shared components cannot use it and shared components cannot omit it.
-- All other components (pages and feature components) use the `pic` selector prefix instead of Angular's default `app` (for example `pic-header`, `pic-hero`, `pic-contact`). Set it as the project prefix in `angular.json` (`"prefix": "pic"`), and pass `--prefix pic` to `ng new` so generated components use it. No `app-` selectors remain except the root component if the CLI requires it; set that to `pic-root`.
+- Every shared component uses the `pic-shared-` selector prefix (for example `pic-shared-button`, `pic-shared-modal`, `pic-shared-toast`, `pic-shared-icon`); its class name retains the shared designation (for example `SharedButtonComponent`). Enforce the selector convention so non-shared components cannot use the `pic-` prefix and shared components cannot omit `pic-shared-`.
+- All other components, including the root, pages, and feature components, use Angular's `app-` selector prefix (for example `app-root`, `app-header`, `app-hero`, `app-contact`). Set the project prefix in `angular.json` to `app` and pass `--prefix app` to `ng new`; specify `pic-shared` explicitly when generating shared components.
 
 - Contains route definitions, route guards or resolvers, and lazy-loading configuration.
 - Contains route-level metadata and redirects for `/`, `/pl`, `/en`, and `**`.
