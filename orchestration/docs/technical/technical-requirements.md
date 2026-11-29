@@ -11,14 +11,19 @@ Unless stated otherwise, application paths in this document are relative to the 
 - For libraries and tooling without a specified version, select the latest stable release compatible with the rest of the stack at scaffold time. Pin resolved dependency versions in `package.json` and `package-lock.json`; CI must use the lockfile.
 - Use the latest stable Angular at scaffold time, with fully standalone components.
 - Set `standalone: true` explicitly in the decorator of every component, directive, and pipe, even where the Angular version defaults to it. Do not create `NgModule`s. Standalone components import their own dependencies.
+- Do not use the `host` property in `@Component` decorators. When host bindings or event listeners are necessary, use `@HostBinding` or `@HostListener` instead.
 - Build a genuinely zoneless app: do not rely on Zone.js-based change detection, and use the zoneless setup supported by the pinned Angular version. Use `ChangeDetectionStrategy.OnPush` on every component.
 - Use Angular Signals as the default model for application and UI state: use `signal` for writable state and `computed` for derived state. Keep `effect` for necessary imperative side effects. This is signals-first, not signals-only: use RxJS where stream-based APIs or asynchronous flows fit better, and use Angular's supported interop APIs when signals and observables need to work together.
 - Use Angular's new control flow (`@if`, `@for`, `@switch`).
 - Use Angular SSR with prerendering of `/pl` and `/en`.
 - Angular hydration is required. Use incremental hydration selectively, as described below.
 - Use lazy-loaded routes.
-- Use the latest stable Tailwind CSS at scaffold time plus CSS variables for theming.
+- Author application styles in SCSS, not plain CSS files. Scaffold with `--style scss` and organize styles using the 7-1 pattern in [Project architecture](./architecture.md).
+- Name custom classes using BEM: `block`, `block__element`, and `block--modifier` (or `block__element--modifier`). Use meaningful, lowercase hyphenated names and keep selectors shallow. Tailwind utility classes and framework-provided classes are not custom BEM classes.
+- Use the latest stable Tailwind CSS at scaffold time alongside SCSS and CSS custom properties for runtime theming. Follow the Angular integration guidance for the installed versions; verify the combined build because Tailwind v4 does not generally recommend Sass preprocessing. Do not rely on Tailwind directives in component SCSS without verifying support.
+- Use the third-party Fontsource npm packages for the selected typefaces. Pin package versions and bundle the font assets locally; load only needed weights and character subsets, including Polish characters, with suitable fallback fonts and `font-display: swap`. Library-provided CSS may be consumed by the build; do not author application styles as CSS files. Verify font loading in both localized builds.
 - Do not write long styles inside a component. Move them to the `src/styles/` folder as defined in [Project architecture](./architecture.md); keep only short rules local to a component.
+- Implement the three temporary visual alternatives as styles, not duplicated application markup or behavior. Keep the development-only style preview control out of production builds. Preserve the same server and initial client render for hydration; only apply a selected style after hydration.
 - Use Angular's built-in compile-time i18n with `@angular/localize`. Do not add Transloco or another runtime translation library.
 - Use Vitest for unit/component tests and Playwright for E2E tests; see [Testing](./testing.md).
 - Follow Angular conventions and [Project architecture](./architecture.md). Run application commands from the repository root.
@@ -35,7 +40,7 @@ Unless stated otherwise, application paths in this document are relative to the 
 - Use Oxlint for linting and Oxfmt for formatting. They are separate Oxc tools: `npm run lint` runs `oxlint`, and `npm run format:check` runs `oxfmt --check`. Do not install or configure ESLint or Prettier.
 - Enable Oxlint's `sort-imports` rule as an error in the Oxlint configuration so imports are properly sorted. Configure it for sorting only: `ignoreCase: true`, `allowSeparatedGroups: false`, and no blank lines or comment-delimited groups between imports; sort import declarations and the named members within each import alphabetically. Verify at scaffold time that the installed Oxlint version supports the rule and options, and record the exact configuration in the Stage 1 gate report; the lint gate must fail on an unsorted import.
 - Guard browser-only API calls (`localStorage`, `window`, `document`, `matchMedia`, `IntersectionObserver`) with `isPlatformBrowser` or `afterNextRender`, so SSR/prerender does not break.
-- Do not use `ng new` interactive prompts; pass all flags explicitly for a reproducible scaffold, including `--prefix pic` so the default `app` selector prefix is replaced by `pic`.
+- Do not use `ng new` interactive prompts; pass all flags explicitly for a reproducible scaffold, including `--prefix app`. Reserve `pic-shared-` selectors for shared components as defined in [Project architecture](./architecture.md).
 
 ## Architecture and responsibility boundaries
 
@@ -45,6 +50,25 @@ Unless stated otherwise, application paths in this document are relative to the 
 - Prefer simple, maintainable Angular patterns and avoid introducing abstractions without a demonstrated need.
 - Component and service files contain only the class and its logic. Do not declare constants, module-level variables, enums, interfaces, types, or translations (including `$localize` messages and translation cases) inside any component or service file, whether they are reusable or used by that one file only. Put every such declaration in its own descriptive file under the matching `src/app/utils/` category folder (`constants/`, `enums/`, `interfaces/`, `types/`, `translations/`) and import it. Only the state the class itself needs (injected dependencies, signals, inputs, outputs, and local variables inside methods) stays in the class.
 - No comments in code: do not write comments in TypeScript, HTML templates, SCSS/CSS, scripts, or configuration files that allow them. Express intent through clear names and small functions instead. Remove comments generated by scaffolding or tools. Tool-required directives (for example a `// @ts-expect-error` or a linter directive) are avoided; if one is unavoidable, report it to Orchestrator. This does not apply to Markdown documentation.
+
+## Sanity CMS trial
+
+- Use Sanity Studio and the free plan as the initial CMS trial. Configure schemas for the editable content listed in [Product requirements](../product/product-requirements.md#content-management), including required Polish and English fields, image alt text, and numeric PLN prices. Keep application-owned UI translations in Angular XLIFF, not Sanity.
+- Use the published content perspective and the uncached Sanity API for builds. Fetch and validate one content snapshot before building; use that same snapshot for prerendering and the initial client render to preserve hydration. Do not embed credentials in browser bundles, the repository, or published content; the free plan uses a public dataset, which must contain public website content only.
+- Validate required content and both languages before publishing the build. Missing content, invalid prices, or API failures must fail the content build with a clear error rather than silently publishing stale or untranslated content. Use explicit local fixtures for development and CI tests; do not silently substitute them for production content.
+- A published content change should trigger a rebuild of both locales and deployment only once production hosting and a separate deployment workflow are approved. Protect and verify any webhook endpoint using the chosen hosting provider's supported authentication; exclude draft edits. A failed build must leave the previous deployment intact.
+- Document project setup, editor access, the publication workflow, configuration, free-plan limits, and recovery from failed builds in the README when implemented. Creating the Sanity project, dataset, editor accounts, and production webhook requires the owner's account and hosting setup.
+
+## Zoneless change detection
+
+Follow the [Angular zoneless guide](https://angular.dev/guide/zoneless) for the pinned Angular version. The application's standalone architecture uses `bootstrapApplication`, not the `AppModule`/`bootstrapModule` example.
+
+- Register `provideZonelessChangeDetection()` from `@angular/core` in the shared application configuration used by standalone client and server bootstraps. Angular 21 and later default to zoneless, but this explicit provider makes the requirement clear. Do not register `provideZoneChangeDetection()`.
+- Remove `zone.js` and `zone.js/testing` from application and test polyfills and imports, and remove the `zone.js` dependency when it is no longer needed. Verify the pinned Angular and tooling versions support this configuration.
+- Notify Angular of view updates through supported mechanisms such as template-read signals, bound listeners, `AsyncPipe`, or `ChangeDetectorRef.markForCheck()`. In particular, reactive form model updates do not automatically schedule change detection: connect form observables to a notification or expose template state through signals.
+- Do not rely on `NgZone.onMicrotaskEmpty`, `onUnstable`, `onStable`, or `isStable` to schedule work; use appropriate render hooks such as `afterNextRender` instead.
+- For custom asynchronous work that must finish before SSR serialization, use `PendingTasks` or `pendingUntilEvent` as appropriate. Do not wrap work already tracked by Angular without a reason, and ensure tasks are released on error.
+- Run component tests with zoneless change detection and test observable asynchronous UI updates without forcing change detection after the update. Verify prerendering and hydration as well as browser interactions.
 
 ## SSR and hydration
 
@@ -118,7 +142,7 @@ The language switcher, the theme mode switcher, and the back-to-top (scroll to t
 - Use one shared size token and one shared style (border, background, hover, focus-visible, and pressed states) for all three so they look consistent in both themes and at all breakpoints.
 - The touch target is at least 44x44 CSS px, with a visible `:focus-visible` indicator that follows the circle.
 - Each has an accessible name through `aria-label` (localized) because the button shows only an icon or short code. The language switcher indicates the target language (for example `PL`/`EN`) and the current language through accessible text, not color alone.
-- Implement them as shared UI components (`shared-` selector prefix, for example `shared-language-switcher`, `shared-theme-toggle`, `shared-back-to-top`) or shared styles, not three separate copies.
+- Implement them as shared UI components (`pic-shared-` selector prefix, for example `pic-shared-language-switcher`, `pic-shared-theme-toggle`, `pic-shared-back-to-top`) or shared styles, not three separate copies.
 
 ### Internationalization and hydration
 
@@ -137,6 +161,16 @@ The language switcher, the theme mode switcher, and the back-to-top (scroll to t
 GitHub Actions workflows must use the exact Node.js and npm versions recorded in the repository runtime/package-manager configuration. Use `npm ci`, cache the npm dependency cache, and fail on warnings, errors, or failed assertions relevant to the pipeline.
 
 Run gates sequentially: a gate starts only after the previous gate passes, and any failure stops the pipeline.
+
+### Workflow readability
+
+- Give every workflow a clear `name` and a short comment-free description of its purpose through descriptive naming: the workflow `name` states what it checks (for example `PR Frontend check`), and `run-name` may add the pull request or branch context.
+- Give every job a human-readable `name` (for example `Build`, `Lint & format`, `Check translations`, `Unit tests`, `E2E tests`, `Mutation tests`) and chain jobs with `needs` in the gate order above.
+- Give every step a descriptive `name` that states what it does (for example `Checkout repository`, `Setup Node.js`, `Install dependencies`, `Install Playwright browser`); never leave a step unnamed, including steps with `run` or `uses`.
+- Name multi-line script steps by their intent (for example `Check duplicate translation keys (XLF)`). Move scripts longer than a few lines into a file under `scripts/` and call it from the step, so the workflow stays readable.
+- Set `defaults.run.working-directory` once per job instead of repeating paths, and keep the Node.js version, cache settings, and setup steps identical across jobs; extract repeated setup into a composite action under `.github/actions/` when it is used by more than two jobs.
+- Allow manual runs with `workflow_dispatch` alongside the `pull_request` trigger.
+- Workflow files are YAML configuration: the no-comments rule applies, so readability comes from names, not comments.
 
 ### Local Git hooks
 

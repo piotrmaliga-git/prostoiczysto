@@ -15,6 +15,9 @@ This roadmap divides implementation into validated stages. The [product requirem
 
 The application has not yet been scaffolded. All stages below are pending.
 
+- **Sanity CMS:** a separate Studio trial and bilingual schema exist in `sanity-studio/`. A real Sanity project, dataset, editor access, Angular integration, and publishing workflow are still pending.
+- **Icons:** Lucide is the planned library, but it has not been installed or integrated into the Angular application.
+
 ### 1. Foundation — pending
 
 Scaffold the Angular application directly at the repository root (preserving `.github/` and leaving `orchestration/` untouched at the repository root), not in a subdirectory. Set up the documented runtime and npm versions, lockfile, SSR-capable build, Oxlint, Oxfmt, Vitest, Playwright, and local Husky hooks with Commitlint.
@@ -57,8 +60,8 @@ Quality gate (QG) = `npm run build`, `npm run lint`, `npm run format:check`, `np
 
 ### Stage 1 tasks
 
-1. **Scaffold:** non-interactive `ng new` flags (standalone, zoneless, SSR, `--prefix pic`); pinned Node/npm in `.nvmrc`, `engines`, and `packageManager`. Check: build; `npm ci` from a clean clone; application files live at the repository root, with `.github/` and `orchestration/` preserved (use `ng new` into a temporary directory and move files if needed).
-2. **Tooling:** Oxlint (with the `sort-imports` rule enabled as an error), Oxfmt, Tailwind, TypeScript path aliases (`@pages`, `@components`, `@shared`, `@routes`, `@service`, `@pipes`, `@utils`, `@environments`) and scripts. Check lint and format; prove an alias resolves in build, Vitest, and SSR; prove that an unsorted import fails lint; record what Oxlint/Oxfmt cover in Angular templates (`@if`, `@for`, `i18n`). Do not add ESLint or Prettier.
+1. **Scaffold:** non-interactive `ng new` flags (standalone, zoneless, SSR, `--prefix app`, `--style scss`); pinned Node/npm in `.nvmrc`, `engines`, and `packageManager`. Configure and verify zoneless client, server, and test environments as specified in [Technical requirements](technical/technical-requirements.md#zoneless-change-detection). Check: build; `npm ci` from a clean clone; application files live at the repository root, with `.github/` and `orchestration/` preserved (use `ng new` into a temporary directory and move files if needed).
+2. **Tooling:** Oxlint (with the `sort-imports` rule enabled as an error), Oxfmt, Tailwind, SCSS 7-1 structure, TypeScript path aliases (`@pages`, `@components`, `@shared`, `@routes`, `@service`, `@pipes`, `@utils`, `@environments`) and scripts. Check lint and format; verify the Angular build applies both a Tailwind utility and a custom SCSS rule; prove an alias resolves in build, Vitest, and SSR; prove that an unsorted import fails lint; record what Oxlint/Oxfmt cover in Angular templates (`@if`, `@for`, `i18n`). Do not add ESLint or Prettier.
 3. **Test runners:** Vitest smoke test, Playwright config and smoke test. Spike Stryker (see [Testing](technical/testing.md#mutation-testing)) and record the command or its limits.
 4. **Hooks:** Husky pre-commit and commit-msg configured at the Git root (`.husky/` and `prepare` script in the root `package.json`). Prove on a temporary branch that a lint error is rejected, a non-conventional message is rejected, and a valid commit passes.
 5. **CI skeleton:** `.github/workflows/` pull-request workflow running from the repository root (`npm ci`, `cache-dependency-path: package-lock.json`) with build, lint, format check and unit tests as sequential gates. Each later stage adds its gate (`i18n:check` in Stage 2, `a11y` in Stage 3, E2E with the first E2E test, mutation in Stage 5); Stage 6 finalizes the full documented pipeline and Lighthouse. No deployment step.
@@ -70,18 +73,20 @@ Quality gate (QG) = `npm run build`, `npm run lint`, `npm run format:check`, `np
 3. **Localized 404:** lazy `**` route; one 404 per locale and a Polish fallback.
 4. **i18n tooling:** `i18n:extract` and `i18n:check` (see [Testing](technical/testing.md#translation-validation)).
 5. **Hydration baseline:** a shared Playwright fixture failing on console errors, hydration warnings and NG0506; prove it fails on a forced error.
+6. **Sanity CMS integration:** the standalone Studio and bilingual schema are already in `sanity-studio/`; create the owner-managed project and dataset and verify editor sign-in and publishing. Connect the Angular application to a validated published-content snapshot for both prerendering and hydration, and test with deterministic fixtures. Production publishing requires approved hosting and deployment.
 
 ### Stage 3 tasks
 
-1. **Tokens and themes:** CSS variables from the business-card palette, deliberately designed light and dark, inline no-flash script touching only `<html>`. Check reload with a persisted theme and AA contrast.
+1. **Tokens and themes:** CSS variables from the business-card palette, deliberately designed light and dark, inline no-flash script touching only `<html>`; select and bundle Fontsource typefaces. Check reload with a persisted theme, AA contrast, and font loading for Polish and English.
 2. **Theme service:** signals-based, SSR-safe, `aria-pressed`. Unit tests for system default, persisted preference, toggle.
-3. **UI kit** in this order: Button, Card, SectionHeading, Icon, FormField, Accordion, Toast, Modal. One spec per control; Modal covers focus trap, Escape and focus return; Toast covers roles.
-4. **Dependency rules:** a lint or script check that `shared/ui` imports nothing from pages or components; prove it fails on a violating import.
+3. **Icon library:** install the compatible stable `@lucide/angular` package for standard interface icons. Use custom SVG for the logo or distinctive vinyl artwork.
+4. **UI kit** in this order: Button, Card, SectionHeading, Icon, FormField, Accordion, Toast, Modal. Integrate Lucide through the shared Icon component; verify standalone, zoneless SSR and hydration, and localized accessible names on icon-only controls. One spec per control; Modal covers focus trap, Escape and focus return; Toast covers roles.
+5. **Dependency rules:** a lint or script check that `shared/ui` imports nothing from pages or components; prove it fails on a violating import.
 
 ### Stage 4 tasks (each group has its own mini-gate)
 
 - **4A Header and Hero:** navigation order, smooth scroll, mobile menu, language switcher, theme toggle, skip link, CSS-only record animation.
-- **4B About and Machines:** machine data in one constants file; external link attributes; no link without a URL.
+- **4B About and Machines:** machine names and URLs in one constants file, editable descriptions and images in Sanity; external link attributes; no link without a URL.
 - **4C Gallery and Pricing:** responsive lazy images with translated alt text; 5 zł and 30 zł; two pricing cards only, no combo; lightbox per open question 2.
 - **4D FAQ and Footer:** six placeholder pairs per language in native `<details>`; placeholder social links.
 
@@ -96,7 +101,7 @@ Per group: component specs, E2E reaching each section id, section content presen
 
 ### Stage 6 tasks
 
-SEO service and metadata, sitemap, robots, favicon; README (Formspree setup, hosting prerequisites, any `ngSkipHydration` use); CI workflows running from the repository root with `cache-dependency-path: package-lock.json`; full regression, axe and Lighthouse reports; list of remaining placeholders and launch prerequisites (including the privacy policy). Security headers in `vercel.json` (CSP allowing the inline theme script by hash, `X-Content-Type-Options`, `Referrer-Policy`); verify the no-flash theme script still works under the CSP.
+SEO service and metadata, sitemap, robots, favicon; README (Formspree setup, Sanity editor and publishing setup, hosting prerequisites, any `ngSkipHydration` use); CI workflows running from the repository root with `cache-dependency-path: package-lock.json`; full regression, axe and Lighthouse reports; list of remaining placeholders and launch prerequisites (including the privacy policy). Configure and verify the Sanity publish-to-rebuild workflow only after production hosting and deployment are approved. Security headers in `vercel.json` (CSP allowing the inline theme script by hash, `X-Content-Type-Options`, `Referrer-Policy`); verify the no-flash theme script still works under the CSP.
 
 ## Decisions
 

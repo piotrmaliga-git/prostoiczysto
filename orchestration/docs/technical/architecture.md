@@ -26,6 +26,10 @@ repository-root/
 │       │   ├── technical-requirements.md
 │       │   └── testing.md
 │       └── images/
+├── sanity-studio/
+│   ├── schemaTypes/
+│   ├── sanity.config.ts
+│   └── package.json
 ├── .husky/
 │   ├── pre-commit
 │   └── commit-msg
@@ -81,6 +85,8 @@ repository-root/
 
 The exact scaffold may place SSR and server configuration files in additional Angular-generated locations. Do not move or rename the application layers above unless a task explicitly updates this architecture. GitHub workflows run application commands from the repository root.
 
+The separate `sanity-studio/` package is the CMS editor, not the Angular application. Its setup and checks are documented in its README; its lockfile and dependencies are independent of the future root application.
+
 ## Folder responsibilities
 
 ### `src/app/pages/`
@@ -104,8 +110,8 @@ The exact scaffold may place SSR and server configuration files in additional An
 - Contains reusable, standalone (`standalone: true` set explicitly), OnPush presentation controls with no product-specific copy.
 - Required controls are Button, Modal, Toast/Notification, Card, SectionHeading, FormField, Icon, and Accordion.
 - Components must support `data-testid`, accessible defaults, and hydration-safe rendering.
-- Every shared component uses the `shared-` selector prefix (for example `shared-button`, `shared-modal`, `shared-toast`, `shared-icon`), and its class name carries the same prefix (`SharedButtonComponent`). Enforce the selector prefix with a lint rule so non-shared components cannot use it and shared components cannot omit it.
-- All other components (pages and feature components) use the `pic` selector prefix instead of Angular's default `app` (for example `pic-header`, `pic-hero`, `pic-contact`). Set it as the project prefix in `angular.json` (`"prefix": "pic"`), and pass `--prefix pic` to `ng new` so generated components use it. No `app-` selectors remain except the root component if the CLI requires it; set that to `pic-root`.
+- Every shared component uses the `pic-shared-` selector prefix (for example `pic-shared-button`, `pic-shared-modal`, `pic-shared-toast`, `pic-shared-icon`); its class name retains the shared designation (for example `SharedButtonComponent`). Enforce the selector convention so non-shared components cannot use the `pic-` prefix and shared components cannot omit `pic-shared-`.
+- All other components, including the root, pages, and feature components, use Angular's `app-` selector prefix (for example `app-root`, `app-header`, `app-hero`, `app-contact`). Set the project prefix in `angular.json` to `app` and pass `--prefix app` to `ng new`; specify `pic-shared` explicitly when generating shared components.
 
 - Contains route definitions, route guards or resolvers, and lazy-loading configuration.
 - Contains route-level metadata and redirects for `/`, `/pl`, `/en`, and `**`.
@@ -137,11 +143,11 @@ The exact scaffold may place SSR and server configuration files in additional An
 - Contains pure translation helpers, localized constants, and locale-specific mappings needed by TypeScript code.
 - Keep `$localize` messages and translation-selection logic out of component logic; components should consume helpers from this folder when they need code-generated localized text.
 - Keep helpers free of component state, DOM access, and injectable services.
-- Static template copy stays in templates marked with Angular `i18n`; do not move it into utilities just to translate it.
+- Application-owned static template copy stays in templates marked with Angular `i18n`; editable localized content comes from Sanity rather than utilities or XLIFF.
 
 ### `src/assets/`
 
-- Contains bundled application assets such as responsive copies of placeholder images and local font files.
+- Contains bundled application assets such as responsive copies of placeholder images. Fontsource supplies the selected fonts through npm packages; bundle their assets locally as described in [Technical requirements](./technical-requirements.md).
 - Source assets remain in `orchestration/docs/images/` and must not be edited in place as an implementation step.
 
 ### `src/locale/`
@@ -162,8 +168,10 @@ The exact scaffold may place SSR and server configuration files in additional An
 
 ### `src/styles/`
 
-- Contains global styles, Tailwind entry styles, theme variables, and reset/base styles.
-- Long component styles live here, not in the component: put them in a dedicated file such as `src/styles/components/<component-name>.css` (mirroring the component name) and reference it from the component with `styleUrl`. Components keep only short inline or local styles (roughly 15 lines or fewer); never use a long inline `styles` array. Intentionally global rules stay in the global entry styles.
+- Organize authored SCSS using the 7-1 pattern: `abstracts/` for variables, mixins, and functions; `base/` for resets and global defaults; `components/` for component styles; `layout/` for structural layout; `pages/` for page-specific global styles; `themes/` for theme and variant styles; and `vendors/` for vendor overrides. A `main.scss` entry point composes global partials using Sass `@use`/`@forward`; register it with the Angular build. Integrate the Fontsource package styles through the build without copying them into authored SCSS.
+- Place the three temporary visual alternatives in separate, clearly named SCSS files under `src/styles/themes/variants/`; select them through a root style-variant attribute rather than duplicating application markup or components.
+- Long component styles live here, not in the component: put them in a dedicated file such as `src/styles/components/<component-name>.scss` (mirroring the component name) and reference it from the component with `styleUrl`. Components keep only short inline or local styles (roughly 15 lines or fewer); never use a long inline `styles` array. Do not also include component-scoped files in `main.scss`; they are compiled by Angular through `styleUrl`. Intentionally global rules stay in the global entry styles.
+- Use BEM names for custom classes, as defined in [Technical requirements](./technical-requirements.md); Tailwind and vendor classes retain their own naming.
 
 ### `public/`
 
@@ -180,7 +188,7 @@ The exact scaffold may place SSR and server configuration files in additional An
 - Shared UI must not import from pages or feature components.
 - Services must not import shared UI or page components unless a service is explicitly browser-behavior-specific and otherwise remains decoupled.
 - Pipes and utilities must remain independent of page and component state.
-- Keep nonlocalized product facts and machine data in one constants/data source. Mark visitor-facing copy with Angular i18n in templates or `$localize` in TypeScript, and do not duplicate it across components.
+- Keep noneditable product facts and machine names and URLs in one constants/data source. Sanity is the source of editable content; application-owned UI copy uses Angular i18n in templates or `$localize` in TypeScript. Do not duplicate content across components.
 - XLIFF translation catalogs contain public translated messages only; never put environment secrets or deployment configuration in them.
 
 ## Application state and configuration
@@ -190,4 +198,4 @@ The exact scaffold may place SSR and server configuration files in additional An
 - Root `/` language resolution may read `localStorage` and `navigator.language`, but SSR and prerender must not assume those browser APIs exist.
 - The language switch and theme toggle are the only visitor preferences that require persistence; both must have safe fallbacks.
 - The Formspree endpoint belongs in environment configuration and is never hard-coded in a component.
-- Machine names, URLs, and image paths must be maintained in one data/constants source rather than duplicated in component markup. Localized copy belongs in Angular i18n messages.
+- Machine names and URLs must be maintained in one data/constants source rather than duplicated in component markup. Editable descriptions, images, prices, and FAQ content come from the Sanity build snapshot; application-owned UI messages belong in Angular i18n.

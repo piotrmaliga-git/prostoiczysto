@@ -10,6 +10,12 @@ Review surviving mutants: add or improve tests for observable behavior that shou
 
 Tooling: evaluate Stryker with the Vitest runner in a time-boxed Stage 1 spike (`@stryker-mutator/core`, `@stryker-mutator/vitest-runner`, `stryker.config.json` with `testRunner: "vitest"`, `coverageAnalysis: "perTest"`, `mutate` limited to the language resolver, theme service and form validation; script `npm run mutation`). Use a plain Vitest config for mutation if the Angular unit-test builder is used for `npm test`. If it cannot run with zoneless component tests, restrict mutation to pure utilities and services and record the limitation. Ignore Stryker output folders in Git. Mutation runs as a pull-request CI gate after the unit tests (see [Technical requirements](./technical-requirements.md#pull-requests)) and at the Stage 5 gate. Keep it fast by limiting `mutate` to the critical files and using `--incremental` where supported.
 
+## Zoneless verification
+
+- Confirm the client, server, and test configurations are zoneless and do not load `zone.js` or `zone.js/testing`; check the built browser output as well as configuration and dependencies.
+- In zoneless component tests, verify asynchronous updates become visible through Angular's normal scheduling (for example, await `fixture.whenStable()` after an update rather than forcing `fixture.detectChanges()` afterward). Cover reactive form validation and submission states, as well as another asynchronous UI update.
+- Verify SSR waits for any custom render-critical asynchronous work and that prerendered pages hydrate without mismatches or stability errors. Do not add artificial pending work to production solely for this test.
+
 ## Translation validation
 
 Provide `npm run i18n:check` (a dependency-free Node script) that:
@@ -20,6 +26,12 @@ Provide `npm run i18n:check` (a dependency-free Node script) that:
 4. Reports `[PLACEHOLDER]` targets as warnings, and as errors with `--strict` in the Stage 6 release gate.
 
 Also set `i18nMissingTranslation` to `error` in `angular.json`. Prove the check with a negative test (removing one Polish unit must fail it) and unit-test the parser against fixture XLIFF files.
+
+## Sanity content verification
+
+- Use deterministic fixtures to test content mapping, required Polish and English fields, numeric prices, image alt text, and rejection of missing or invalid content. Keep Angular XLIFF validation for application-owned UI messages.
+- Build and prerender both locales from one fixture snapshot; verify edited content and prices appear in the correct locale and hydration has no mismatch. Test that a failed CMS fetch or invalid snapshot fails the content build instead of silently publishing fallback data.
+- Once hosting and publishing are approved, verify an authenticated published-content webhook triggers a rebuild and that failed builds leave the previous deployment intact.
 
 ## Accessibility and performance automation
 
@@ -35,10 +47,11 @@ Also set `i18nMissingTranslation` to `error` in `angular.json`. Prove the check 
 | Language switch | switcher and hash | full navigation, hash, `lang`, storage | |
 | Theme | service, toggle | reload persistence, no flash | axe both themes, mutation |
 | Navigation and mobile menu | open, close, Escape, link, active-section state and `aria-current` | keyboard flow, scrolling to each section highlights its link (including Contact), click sets active link | axe |
-| Machines, Pricing, Gallery, FAQ | content, links, alt text | section reachable and prerendered | `i18n:check` |
+| Machines, Pricing, Gallery, FAQ | content, links, alt text | section reachable and prerendered | Sanity content validation; `i18n:check` for UI labels |
 | Contact | validation and states | Formspree mocked for success and error | mutation |
 | SSR and hydration | — | console and hydration listener | `ngh` markers in HTML |
 | SEO | SEO service | metadata per locale | sitemap, robots, Lighthouse |
+| Temporary style alternatives | style selection | preview Style 1, Style 2, and Style 3 in both themes and viewport sizes | same content, behavior, and accessibility |
 ## Unit and component acceptance tests
 
 Cover these behaviors:
@@ -97,6 +110,7 @@ Verify:
 - The site has no hydration mismatch, console warning, or application stability error.
 - Keyboard focus and visible focus states work for navigation, FAQ, modal/lightbox, and form controls.
 - WCAG AA contrast and reduced-motion behavior are visually checked in dark and light themes.
+- While the temporary alternatives exist, verify Style 1, Style 2, and Style 3 in both themes on mobile and desktop, and confirm the preview control is absent from production builds.
 
 ## Hydration checks
 

@@ -16,6 +16,7 @@ The site promotes vinyl record cleaning and flattening. Polish is the primary la
 - [Project architecture](orchestration/docs/technical/architecture.md) — Repository structure, Angular layers, responsibilities, and dependency direction.
 - [Technical requirements](orchestration/docs/technical/technical-requirements.md) — Stack, SSR/hydration, CI/CD, SEO, and accessibility.
 - [Testing](orchestration/docs/technical/testing.md) — Key unit, component, browser, and hydration acceptance checks.
+- [Sanity Studio trial](sanity-studio/README.md) — Separate CMS editor setup; website integration is not yet implemented.
 
 ### Development agents
 
@@ -31,7 +32,7 @@ The site promotes vinyl record cleaning and flattening. Polish is the primary la
 - Run relevant build, lint, unit, and browser checks after changes.
 - If something is ambiguous or an asset is missing or unreadable, do not guess silently: preserve the relevant placeholder and record it only in the designated product or technical document.
 - Keep the implementation simple, follow Angular conventions, separate responsibilities appropriately, and prefer maintainable solutions over unnecessary complexity.
-- Keep source code and developer-facing identifiers in English. English is the Angular i18n source locale: mark template copy with Angular's built-in i18n and TypeScript strings with `$localize`, then maintain the extracted Polish XLIFF translations in `src/locale/`.
+- Keep source code and developer-facing identifiers in English. English is the Angular i18n source locale: mark application-owned UI template copy with Angular's built-in i18n and TypeScript strings with `$localize`, then maintain the extracted Polish XLIFF translations in `src/locale/`. Editable content is localized separately in Sanity.
 - Direct `/pl` and `/en` routes determine the displayed language. On `/`, match Polish or English device browser languages and fall back to Polish for unsupported locales.
 
 ## Precedence
