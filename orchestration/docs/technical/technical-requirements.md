@@ -221,8 +221,9 @@ Run these checks sequentially for pull requests targeting the main branch:
 5. **Unit tests** — run the focused Vitest suite for application behavior.
 6. **Mutation tests** — run `npm run mutation` (Stryker) on the critical logic listed in [Testing](./testing.md#mutation-testing). Stop if the run fails or the initial test run fails; survivors are reported, not failed on, because no score threshold is required.
 7. **E2E tests** — run Playwright for `/pl` and `/en`; fail on a failed user-flow test, console error, or hydration warning.
+8. **Lighthouse** — run the Lighthouse CI checks for both localized production pages and enforce the assertions in [Testing](./testing.md#accessibility-and-performance-automation). Collection errors, missing locale reports, and failed required assertions fail the gate; performance remains a warning.
 
-Run every gate against the same source revision and dependency lockfile. Upload build, test, axe, mutation, and Playwright reports when a gate fails; always upload the Stryker HTML report.
+Run every gate against the same source revision and dependency lockfile. Upload build, test, axe, mutation, Playwright, and Lighthouse reports when a gate fails; always upload the Stryker HTML report and Lighthouse reports for both locales when available.
 
 ### Merge to main
 

@@ -52,7 +52,7 @@ Complete and verify navigation, preferences, contact submission, and other requi
 
 Complete SEO, accessibility, translation validation, CI workflows, documentation, and remaining regression checks. Keep deployment and unconfirmed business details within the documented boundaries.
 
-**Gate:** The documented build, lint, formatting, translation, accessibility (axe), unit, mutation (Stryker), and E2E gates pass; SSR, hydration, accessibility, and SEO acceptance checks are reviewed; remaining launch prerequisites and placeholders are reported.
+**Gate:** The documented build, lint, formatting, translation, accessibility (axe), unit, mutation (Stryker), E2E, and Lighthouse gates pass; SSR, hydration, accessibility, and SEO acceptance checks are reviewed; remaining launch prerequisites and placeholders are reported.
 
 ## Stage task breakdown
 
@@ -62,9 +62,9 @@ Quality gate (QG) = `npm run build`, `npm run lint`, `npm run format:check`, `np
 
 1. **Scaffold:** non-interactive `ng new` flags (standalone, zoneless, SSR, `--prefix app`, `--style scss`); pinned Node/npm in `.nvmrc`, `engines`, and `packageManager`. Configure and verify zoneless client, server, and test environments as specified in [Technical requirements](technical/technical-requirements.md#zoneless-change-detection). Check: build; `npm ci` from a clean clone; application files live at the repository root, with `.github/` and `orchestration/` preserved (use `ng new` into a temporary directory and move files if needed).
 2. **Tooling:** Oxlint (with the `sort-imports` rule enabled as an error), Oxfmt, Tailwind, SCSS 7-1 structure, TypeScript path aliases (`@pages`, `@components`, `@shared`, `@routes`, `@service`, `@pipes`, `@utils`, `@environments`) and scripts. Check lint and format; verify the Angular build applies both a Tailwind utility and a custom SCSS rule; prove an alias resolves in build, Vitest, and SSR; prove that an unsorted import fails lint; record what Oxlint/Oxfmt cover in Angular templates (`@if`, `@for`, `i18n`). Do not add ESLint or Prettier.
-3. **Test runners:** Vitest smoke test, Playwright config and smoke test. Spike Stryker (see [Testing](technical/testing.md#mutation-testing)) and record the command or its limits.
+3. **Test runners:** Vitest smoke test, Playwright config and smoke test. Spike Stryker and verify that a known behavior change is caught and reported as a killed mutant (see [Testing](technical/testing.md#mutation-testing)); record commands, results, and any limits.
 4. **Hooks:** Husky pre-commit and commit-msg configured at the Git root (`.husky/` and `prepare` script in the root `package.json`). Prove on a temporary branch that a lint error is rejected, a non-conventional message is rejected, and a valid commit passes.
-5. **CI skeleton:** `.github/workflows/` pull-request workflow running from the repository root (`npm ci`, `cache-dependency-path: package-lock.json`) with build, lint, format check and unit tests as sequential gates. Each later stage adds its gate (`i18n:check` in Stage 2, `a11y` in Stage 3, E2E with the first E2E test, mutation in Stage 5); Stage 6 finalizes the full documented pipeline and Lighthouse. No deployment step.
+5. **CI skeleton:** `.github/workflows/` pull-request workflow running from the repository root (`npm ci`, `cache-dependency-path: package-lock.json`) with build, lint, format check and unit tests as sequential gates. Each later stage adds its gate (`i18n:check` in Stage 2, `a11y` in Stage 3, E2E with the first E2E test, mutation in Stage 5); Stage 6 adds the required Lighthouse gate and finalizes the full documented pipeline. No deployment step.
 
 ### Stage 2 tasks
 
@@ -97,7 +97,7 @@ Per group: component specs, E2E reaching each section id, section content presen
 1. **Contact form:** unit tests for required, invalid email, loading, success, error and honeypot; E2E with Formspree mocked at the network layer, never a real request. Include a `[PLACEHOLDER]` privacy-notice line near the form (visitor data goes to Formspree), translated in both locales.
 2. **Back to top:** unit and E2E keyboard activation.
 3. **Preferences:** E2E that theme and language survive reload.
-4. **Mutation run:** on the language resolver, theme service and form validation; record survivors.
+4. **Mutation run:** on the language resolver, theme service and form validation; verify target and test selection, review survivors and no-coverage results, and record exclusions and evidence as described in [Testing](technical/testing.md#mutation-testing).
 
 ### Stage 6 tasks
 
@@ -167,7 +167,7 @@ Correction cycles used:
 - Hydration console checks need the dev or SSR build; production builds do not log them.
 - Stryker's Vitest runner needs a plain Vitest config and may not run zoneless component tests; fallback is a separate plain-Vitest config for pure logic only, with the limitation recorded.
 - Oxfmt/Oxlint may not cover Angular templates; record the actual coverage in Stage 1 and rely on strict template compilation and `i18n:check` for the rest.
-- Merge-to-main skips lint, translations, axe and mutation by design; the preceding pull request already gates them.
+- Merge-to-main skips lint, translations, axe, mutation and Lighthouse by design; the preceding pull request already gates them.
 - `LocalBusiness` JSON-LD needs address, phone and email; keep them as `PLACEHOLDER_` constants and report them as launch prerequisites.
 
 ## Skills
