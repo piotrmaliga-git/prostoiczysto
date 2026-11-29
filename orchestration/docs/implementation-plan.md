@@ -15,6 +15,9 @@ This roadmap divides implementation into validated stages. The [product requirem
 
 The application has not yet been scaffolded. All stages below are pending.
 
+- **Sanity CMS:** a separate Studio trial and bilingual schema exist in `sanity-studio/`. A real Sanity project, dataset, editor access, Angular integration, and publishing workflow are still pending.
+- **Icons:** Lucide is the planned library, but it has not been installed or integrated into the Angular application.
+
 ### 1. Foundation — pending
 
 Scaffold the Angular application directly at the repository root (preserving `.github/` and leaving `orchestration/` untouched at the repository root), not in a subdirectory. Set up the documented runtime and npm versions, lockfile, SSR-capable build, Oxlint, Oxfmt, Vitest, Playwright, and local Husky hooks with Commitlint.
@@ -70,14 +73,15 @@ Quality gate (QG) = `npm run build`, `npm run lint`, `npm run format:check`, `np
 3. **Localized 404:** lazy `**` route; one 404 per locale and a Polish fallback.
 4. **i18n tooling:** `i18n:extract` and `i18n:check` (see [Testing](technical/testing.md#translation-validation)).
 5. **Hydration baseline:** a shared Playwright fixture failing on console errors, hydration warnings and NG0506; prove it fails on a forced error.
-6. **Sanity CMS trial:** define the bilingual content schema, use a validated published-content snapshot for both prerendering and hydration, and test with deterministic fixtures. Record the owner-managed project setup as a prerequisite; production publishing requires approved hosting and deployment.
+6. **Sanity CMS integration:** the standalone Studio and bilingual schema are already in `sanity-studio/`; create the owner-managed project and dataset and verify editor sign-in and publishing. Connect the Angular application to a validated published-content snapshot for both prerendering and hydration, and test with deterministic fixtures. Production publishing requires approved hosting and deployment.
 
 ### Stage 3 tasks
 
 1. **Tokens and themes:** CSS variables from the business-card palette, deliberately designed light and dark, inline no-flash script touching only `<html>`; select and bundle Fontsource typefaces. Check reload with a persisted theme, AA contrast, and font loading for Polish and English.
 2. **Theme service:** signals-based, SSR-safe, `aria-pressed`. Unit tests for system default, persisted preference, toggle.
-3. **UI kit** in this order: Button, Card, SectionHeading, Icon, FormField, Accordion, Toast, Modal. One spec per control; Modal covers focus trap, Escape and focus return; Toast covers roles.
-4. **Dependency rules:** a lint or script check that `shared/ui` imports nothing from pages or components; prove it fails on a violating import.
+3. **Icon library:** install the compatible stable `@lucide/angular` package for standard interface icons. Use custom SVG for the logo or distinctive vinyl artwork.
+4. **UI kit** in this order: Button, Card, SectionHeading, Icon, FormField, Accordion, Toast, Modal. Integrate Lucide through the shared Icon component; verify standalone, zoneless SSR and hydration, and localized accessible names on icon-only controls. One spec per control; Modal covers focus trap, Escape and focus return; Toast covers roles.
+5. **Dependency rules:** a lint or script check that `shared/ui` imports nothing from pages or components; prove it fails on a violating import.
 
 ### Stage 4 tasks (each group has its own mini-gate)
 
@@ -97,7 +101,7 @@ Per group: component specs, E2E reaching each section id, section content presen
 
 ### Stage 6 tasks
 
-SEO service and metadata, sitemap, robots, favicon; README (Formspree setup, hosting prerequisites, any `ngSkipHydration` use); CI workflows running from the repository root with `cache-dependency-path: package-lock.json`; full regression, axe and Lighthouse reports; list of remaining placeholders and launch prerequisites (including the privacy policy). Security headers in `vercel.json` (CSP allowing the inline theme script by hash, `X-Content-Type-Options`, `Referrer-Policy`); verify the no-flash theme script still works under the CSP.
+SEO service and metadata, sitemap, robots, favicon; README (Formspree setup, Sanity editor and publishing setup, hosting prerequisites, any `ngSkipHydration` use); CI workflows running from the repository root with `cache-dependency-path: package-lock.json`; full regression, axe and Lighthouse reports; list of remaining placeholders and launch prerequisites (including the privacy policy). Configure and verify the Sanity publish-to-rebuild workflow only after production hosting and deployment are approved. Security headers in `vercel.json` (CSP allowing the inline theme script by hash, `X-Content-Type-Options`, `Referrer-Policy`); verify the no-flash theme script still works under the CSP.
 
 ## Decisions
 
