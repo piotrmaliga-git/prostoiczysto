@@ -162,9 +162,10 @@ The exact scaffold may place SSR and server configuration files in additional An
 
 ### `src/styles/`
 
-- Contains global styles, Tailwind entry styles, theme variables, and reset/base styles.
-- Contains the three temporary visual alternatives in separate, clearly named files under `src/styles/variants/`; select them through a root style-variant attribute rather than duplicating application markup or components.
-- Long component styles live here, not in the component: put them in a dedicated file such as `src/styles/components/<component-name>.css` (mirroring the component name) and reference it from the component with `styleUrl`. Components keep only short inline or local styles (roughly 15 lines or fewer); never use a long inline `styles` array. Intentionally global rules stay in the global entry styles.
+- Organize authored SCSS using the 7-1 pattern: `abstracts/` for variables, mixins, and functions; `base/` for resets and global defaults; `components/` for component styles; `layout/` for structural layout; `pages/` for page-specific global styles; `themes/` for theme and variant styles; and `vendors/` for vendor overrides. A `main.scss` entry point composes global partials using Sass `@use`/`@forward`; register it with the Angular build.
+- Place the three temporary visual alternatives in separate, clearly named SCSS files under `src/styles/themes/variants/`; select them through a root style-variant attribute rather than duplicating application markup or components.
+- Long component styles live here, not in the component: put them in a dedicated file such as `src/styles/components/<component-name>.scss` (mirroring the component name) and reference it from the component with `styleUrl`. Components keep only short inline or local styles (roughly 15 lines or fewer); never use a long inline `styles` array. Do not also include component-scoped files in `main.scss`; they are compiled by Angular through `styleUrl`. Intentionally global rules stay in the global entry styles.
+- Use BEM names for custom classes, as defined in [Technical requirements](./technical-requirements.md); Tailwind and vendor classes retain their own naming.
 
 ### `public/`
 
