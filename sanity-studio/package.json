@@ -1,0 +1,28 @@
+{
+  "name": "prosto-i-czysto-studio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanity": "6.25.0",
+    "styled-components": "6.7.0"
+  },
+  "devDependencies": {
+    "@sanity/schema": "6.25.0",
+    "@sanity/validation": "6.25.0",
+    "@types/node": "24.10.13",
+    "@types/react": "19.2.14",
+    "typescript": "5.9.3"
+  }
+}
