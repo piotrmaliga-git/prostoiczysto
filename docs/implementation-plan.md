@@ -56,7 +56,7 @@ Complete SEO, accessibility, translation validation, CI workflows, documentation
 
 ## Stage task breakdown
 
-Quality gate (QG) = `npm run build`, `npm run lint`, `npm run format:check`, `npm test` from the repository root. Add `npm run i18n:check` after Stage 2 and `npm run e2e` once the first E2E test exists; add `npm run a11y` once the first axe test exists (Stage 3). Tasks within a stage run in order; each is validated before the next.
+Quality gate (QG) = `npm run build`, `npm run lint`, `npm run format:check`, `npm test` from the repository root. Add `npm run i18n:check` after Stage 2 and `npm run e2e` once the first E2E test exists; add `npm run a11y` once the first axe test exists (Stage 3). Tasks run in order unless the independent lanes below have their prerequisites and ownership boundaries established. Validate each lane and integrate its changes before its dependents or stage gate.
 
 ### Stage 1 tasks
 
@@ -80,7 +80,7 @@ Quality gate (QG) = `npm run build`, `npm run lint`, `npm run format:check`, `np
 1. **Tokens and themes:** CSS variables from the business-card palette, deliberately designed light and dark, inline no-flash script touching only `<html>`; bundle the selected Fontsource typefaces. Check reload with a persisted theme, AA contrast, and font loading for Polish and English.
 2. **Theme service:** signals-based, SSR-safe, `aria-pressed`. Unit tests for system default, persisted preference, toggle.
 3. **Icon library:** install the compatible stable `@lucide/angular` package for standard interface icons. Use custom SVG for the logo or distinctive vinyl artwork.
-4. **UI kit** in this order: Button, Card, SectionHeading, Icon, FormField, Accordion, Toast, Modal. Integrate Lucide through the shared Icon component; verify standalone, zoneless SSR and hydration, and localized accessible names on icon-only controls. One spec per control; Modal covers focus trap, Escape and focus return; Toast covers roles.
+4. **UI kit:** Button, Card, SectionHeading and Icon may be built independently once their token and interface contracts are agreed and the Icon library is installed; schedule FormField, Accordion, Toast and Modal only after their actual shared-control dependencies are ready. Integrate Lucide through the shared Icon component; verify standalone, zoneless SSR and hydration, and localized accessible names on icon-only controls. One spec per control; Modal covers focus trap, Escape and focus return; Toast covers roles.
 5. **Dependency rules:** a lint or script check that `shared/ui` imports nothing from pages or components; prove it fails on a violating import.
 
 ### Stage 4 tasks (each group has its own mini-gate)
@@ -92,12 +92,16 @@ Quality gate (QG) = `npm run build`, `npm run lint`, `npm run format:check`, `np
 
 Per group: component specs, E2E reaching each section id, section content present in prerendered HTML, `i18n:check`, and axe on mobile and desktop in both themes and locales. Attach Playwright screenshots (390 px and 1440 px, both themes and locales) to the gate report as review evidence; there is no pixel-diff gate until a baseline exists.
 
+After shared UI, page composition and the content contracts are ready, groups 4B, 4C and 4D may proceed in parallel with separate file ownership. Coordinate their shared section registration and navigation with 4A through a single integration task; run any mini-gate checks requiring the assembled page after integration.
+
 ### Stage 5 tasks
 
 1. **Contact form:** unit tests for required, invalid email, loading, success, error and honeypot; E2E with Formspree mocked at the network layer, never a real request. Include a `[PLACEHOLDER]` privacy-notice line near the form (visitor data goes to Formspree), translated in both locales.
 2. **Back to top:** unit and E2E keyboard activation.
 3. **Preferences:** E2E that theme and language survive reload.
 4. **Mutation run:** on the language resolver, theme service and form validation; verify target and test selection, review survivors and no-coverage results, and record exclusions and evidence as described in [Testing](technical/testing.md#mutation-testing).
+
+Contact and Back to top may proceed independently after their shared UI dependencies are ready. Run preference E2E only after the relevant controls exist, and mutation testing only after the targeted behavior and tests are integrated.
 
 ### Stage 6 tasks
 
@@ -126,7 +130,10 @@ Ask once, consolidated, in the planning phase of the stage that needs the answer
 ## Orchestration rules
 
 - Exploration: no user questions; record unknowns. Planning: consolidated essential questions only.
-- One Executor handoff per task. The Orchestrator inspects the diff and re-runs the task checks; at most two correction cycles per task, counted across Executor and Orchestrator.
+- Create a dependency-aware plan for substantial implementation work before delegating: include the prerequisites, independent lanes, integration, and validation/gate tasks. Use the session's native plan or progress tools when available and update statuses from observed results; if unavailable, report progress and blockers in the conversation. Do not claim that a particular app tab updated without verifying it.
+- In the Copilot app, select **Plan** mode (or use `/plan`) before an implementation request to review the plan before execution. Ask the agent to track its progress with the native session tools available in that run. GitHub [documents Plan mode](https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions#choosing-a-session-mode), but does not document a guaranteed way to synchronize task statuses with the Plan tab; visibility and updates depend on the session's capabilities.
+- One Executor handoff per task; independent tasks may have concurrent Executors. Assign exclusive file ownership, including tests and generated outputs. Use isolated workspaces where available, with an explicit base revision and integration method; in a shared workspace serialize Git writes, dependency installs, shared build outputs and edits to shared files. Integrate routes, shared APIs, package manifests, lockfiles, translations and common test configuration in one coordinated task after the relevant lanes finish. Serialize work if these boundaries cannot be maintained.
+- The Orchestrator inspects each diff and re-runs the task checks; at most two correction cycles per task, counted across Executor and Orchestrator. Recheck the integrated result before declaring a gate passed. Keep stage prerequisites and CI gates sequential as specified in [Technical requirements](technical/technical-requirements.md#github-actions-cicd).
 - After a stage's tasks, run the full gate, collect evidence, and get the independent review. Fix findings within the cycle limit.
 - Orchestrator may use `branch-naming` at the start of a stage and `commit-changes` after a task passes its checks, reporting each action to the user. `push-changes` (requires a successful `npm run build`) and `pull-request-description` still need an explicit user request.
 - The agent definitions pin specific models; if one is unavailable, report it instead of substituting silently.
@@ -137,6 +144,7 @@ Ask once, consolidated, in the planning phase of the stage that needs the answer
 Outcome and reason:
 Acceptance criteria (observable):
 In scope (paths) / Out of scope:
+Prerequisites / Exclusive files and outputs / Shared resources / Integration owner and method:
 Source docs and findings (exact paths):
 Constraints: standalone (`standalone: true` explicit), OnPush, zoneless, SSR/hydration safe, a11y, i18n markers, Vitest, Oxlint/Oxfmt, no ESLint/Prettier
 Checks to run (exact commands) and known baseline:
