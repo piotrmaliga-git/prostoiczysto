@@ -20,7 +20,7 @@ The application has not yet been scaffolded. All stages below are pending.
 
 ### 1. Foundation — pending
 
-Scaffold the Angular application directly at the repository root (preserving `.github/` and leaving `orchestration/` untouched at the repository root), not in a subdirectory. Set up the documented runtime and npm versions, lockfile, SSR-capable build, Oxlint, Oxfmt, Vitest, Playwright, and local Husky hooks with Commitlint.
+Scaffold the Angular application directly at the repository root (preserving `.github/` and `docs/`), not in a subdirectory. Set up the documented runtime and npm versions, lockfile, SSR-capable build, Oxlint, Oxfmt, Vitest, Playwright, and local Husky hooks with Commitlint.
 
 **Gate:** The application builds; lint and format checks pass; the test runners can execute a focused smoke test; the local pre-commit and commit-msg hooks enforce the documented checks. Record the commands and results.
 
@@ -60,7 +60,7 @@ Quality gate (QG) = `npm run build`, `npm run lint`, `npm run format:check`, `np
 
 ### Stage 1 tasks
 
-1. **Scaffold:** non-interactive `ng new` flags (standalone, zoneless, SSR, `--prefix app`, `--style scss`); pinned Node/npm in `.nvmrc`, `engines`, and `packageManager`. Configure and verify zoneless client, server, and test environments as specified in [Technical requirements](technical/technical-requirements.md#zoneless-change-detection). Check: build; `npm ci` from a clean clone; application files live at the repository root, with `.github/` and `orchestration/` preserved (use `ng new` into a temporary directory and move files if needed).
+1. **Scaffold:** non-interactive `ng new` flags (standalone, zoneless, SSR, `--prefix app`, `--style scss`); pinned Node/npm in `.nvmrc`, `engines`, and `packageManager`. Configure and verify zoneless client, server, and test environments as specified in [Technical requirements](technical/technical-requirements.md#zoneless-change-detection). Check: build; `npm ci` from a clean clone; application files live at the repository root, with `.github/` and `docs/` preserved (use `ng new` into a temporary directory and move files if needed).
 2. **Tooling:** Oxlint (with the `sort-imports` rule enabled as an error), Oxfmt, Tailwind, SCSS 7-1 structure, TypeScript path aliases (`@pages`, `@components`, `@shared`, `@routes`, `@service`, `@pipes`, `@utils`, `@environments`) and scripts. Check lint and format; verify the Angular build applies both a Tailwind utility and a custom SCSS rule; prove an alias resolves in build, Vitest, and SSR; prove that an unsorted import fails lint; record what Oxlint/Oxfmt cover in Angular templates (`@if`, `@for`, `i18n`). Do not add ESLint or Prettier.
 3. **Test runners:** Vitest smoke test, Playwright config and smoke test. Spike Stryker and verify that a known behavior change is caught and reported as a killed mutant (see [Testing](technical/testing.md#mutation-testing)); record commands, results, and any limits.
 4. **Hooks:** Husky pre-commit and commit-msg configured at the Git root (`.husky/` and `prepare` script in the root `package.json`). Prove on a temporary branch that a lint error is rejected, a non-conventional message is rejected, and a valid commit passes.

@@ -6,7 +6,7 @@ Technical implementation constraints and runtime behavior are specified in [Tech
 
 ## Textual project structure
 
-The repository root contains orchestration documentation, GitHub configuration, Git hooks, and the Angular application. The Angular application is scaffolded directly at the repository root, next to `.github/`, `.husky/`, and `orchestration/`, so that Husky, GitHub workflows, and tooling share one root. Do not create an application subdirectory. The `orchestration/` folder stays at the repository root, unchanged, throughout and after implementation; never move, rename, or delete it. Application paths below are relative to the repository root.
+The repository root contains project documentation, GitHub configuration, Git hooks, and the Angular application. The Angular application is scaffolded directly at the repository root, next to `.github/`, `.husky/`, and `docs/`, so that Husky, GitHub workflows, and tooling share one root. Do not create an application subdirectory. Preserve `docs/` throughout implementation. Application paths below are relative to the repository root.
 
 ```text
 repository-root/
@@ -16,16 +16,16 @@ repository-root/
 │   │   └── executor.agent.md
 │   ├── workflows/
 │   └── PULL_REQUEST_TEMPLATE.md
-├── orchestration/
-│   └── docs/
-│       ├── product/
-│       │   ├── product-requirements.md
-│       │   └── design-and-assets.md
-│       ├── technical/
-│       │   ├── architecture.md
-│       │   ├── technical-requirements.md
-│       │   └── testing.md
-│       └── images/
+├── docs/
+│   ├── implementation-plan.md
+│   ├── product/
+│   │   ├── product-requirements.md
+│   │   └── design-and-assets.md
+│   ├── technical/
+│   │   ├── architecture.md
+│   │   ├── technical-requirements.md
+│   │   └── testing.md
+│   └── images/
 ├── sanity-studio/
 │   ├── schemaTypes/
 │   ├── sanity.config.ts
@@ -148,7 +148,7 @@ The separate `sanity-studio/` package is the CMS editor, not the Angular applica
 ### `src/assets/`
 
 - Contains bundled application assets such as responsive copies of placeholder images. Fontsource supplies the selected fonts through npm packages; bundle their assets locally as described in [Technical requirements](./technical-requirements.md).
-- Source assets remain in `orchestration/docs/images/` and must not be edited in place as an implementation step.
+- Source assets remain in `docs/images/` and must not be edited in place as an implementation step.
 
 ### `src/locale/`
 
