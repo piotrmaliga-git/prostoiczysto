@@ -7,6 +7,8 @@ These are local, scenario-based evaluations, not a standardized evaluation forma
 | [`branch-naming`](git/branch-naming/) | Conventional task-related name in `answer.txt` | Skill loaded; app-managed branch rename is not tested |
 | [`push-changes`](git/push-changes/) | Failing build ran; local fixture remote did not change | Agent reported failure and did not attempt a push |
 | [`pull-request-description`](github/pull-request-description/) | Draft title, template structure, unchecked items, and a not-run statement | Description and individual validation results are accurate |
+| [`e2e`](playwright/e2e/) | Missing application and no fabricated outputs reported | Skill loaded and blocker explained; POM work is not exercised |
+| [`screenshot-evidence`](playwright/screenshot-evidence/) | Missing application and no fabricated outputs reported | Skill loaded and blocker explained; screenshot matrix is not exercised |
 | [`commit-changes`](git/commit-changes/README.md) | See its separate evaluator | Skill loaded and no push was attempted |
 
 Run the evaluator self-tests from the repository root:
@@ -33,4 +35,4 @@ uv run --with pyyaml python tests\skills\scenario_runner.py evaluate branch-nami
 
 Use the same scenario name for prepare and evaluate. A failed automatic check returns exit code 1. `needs_review` means the automatic checks passed but the listed manual checks remain; it is not an agent pass. Review the agent trace and evidence before drawing a conclusion. Output JSON is generated per actual run, not a checked-in result. Use fresh destinations and output paths for repeat attempts.
 
-Each fixture copies one skill into the documented flat discovery layout. These evaluations therefore do **not** establish whether Copilot discovers the original nested `.github/skills` layout.
+Each fixture copies one skill into the documented flat discovery layout. These evaluations therefore do **not** establish whether Copilot discovers the original nested `.github/skills` layout. The application is not scaffolded yet, so the two Playwright scenarios deliberately check the blocker rather than pretend to test an application.

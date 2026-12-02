@@ -22,6 +22,8 @@ The site promotes vinyl record cleaning and flattening. Polish is the primary la
 
 - [Orchestrator](.github/agents/orchestrator.agent.md) — Coordinates implementation requests and passes a self-contained task context to Executor.
 - [Executor](.github/agents/executor.agent.md) — Implements the approved scope and returns changes and validation evidence.
+- [Playwright E2E skill](.github/skills/playwright/e2e/SKILL.md) — Project-specific browser test and Page Object Model workflow.
+- [Screenshot evidence skill](.github/skills/playwright/screenshot-evidence/SKILL.md) — Responsive visual review and stage-gate capture workflow.
 - [Skill evaluations](tests/skills/README.md) — Isolated scenarios and evidence checks for the project skills.
 
 ## Operating rules

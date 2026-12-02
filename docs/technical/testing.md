@@ -103,6 +103,49 @@ const util = {
 
 The Playwright MCP server is available for interactive browser exploration when creating E2E tests. Its use is optional and does not replace automated Playwright test runs.
 
+### Page Object Model
+
+Organize E2E tests using the Page Object Model. Put route-level page objects in `e2e/pages/`, reusable interactive-region objects in `e2e/components/`, and shared Playwright fixtures in `e2e/fixtures/`. Keep scenario specs in `e2e/` and name them `*.spec.ts`.
+
+- A page object represents a user-facing route or page, owns its page-level locators, and exposes meaningful user actions such as navigation or opening a menu.
+- A component object is appropriate when an interactive region is reused or has enough behavior to justify encapsulation; do not create an object for every static element.
+- Prefer accessible role, label, and other user-facing locators. Use stable `data-testid` attributes when semantic locators are unavailable or ambiguous; never couple selectors to styling classes or DOM structure.
+- Keep assertions and scenario-specific expectations in the spec. Page and component objects may expose locators for those assertions, but must not hide test flows or contain application logic.
+- Share objects and setup through Playwright fixtures when that improves consistency. Keep page objects isolated to the Playwright `Page` supplied for that test; do not share browser state between tests.
+- Keep locale-specific expected copy in the spec. Page objects should use locale-independent selectors and accept route-specific inputs rather than duplicating objects for `/pl` and `/en`.
+
+For example, a localized landing-page object can own its shared header object and route navigation, while the spec owns the expected content:
+
+```ts
+import type { Locator, Page } from '@playwright/test';
+
+type Locale = 'pl' | 'en';
+
+export class LandingPage {
+  readonly heading: Locator;
+
+  constructor(private readonly page: Page) {
+    this.heading = page.getByTestId('hero').getByRole('heading', { level: 1 });
+  }
+
+  async goto(locale: Locale): Promise<void> {
+    await this.page.goto(`/${locale}`);
+  }
+}
+```
+
+```ts
+import { expect, test } from '@playwright/test';
+import { LandingPage } from './pages/landing-page';
+
+test('renders the English landing page', async ({ page }) => {
+  const landingPage = new LandingPage(page);
+
+  await landingPage.goto('en');
+  await expect(landingPage.heading).toBeVisible();
+});
+```
+
 Verify:
 
 - `/pl` and `/en` render the correct content and metadata.

@@ -34,7 +34,13 @@ repository-root/
 │   ├── pre-commit
 │   └── commit-msg
 ├── e2e/
-│   └── [Playwright tests and fixtures]
+│   ├── components/
+│   │   └── [Reusable UI component objects]
+│   ├── fixtures/
+│   │   └── [Playwright fixtures]
+│   ├── pages/
+│   │   └── [Page objects]
+│   └── [Playwright spec files]
 ├── public/
 │   ├── favicon.ico or favicon.svg
 │   ├── robots.txt
@@ -179,7 +185,12 @@ The separate `sanity-studio/` package is the CMS editor, not the Angular applica
 
 ### `e2e/`
 
-- Contains Playwright browser tests, page helpers, and test fixtures.
+- Contains Playwright browser tests organized around the Page Object Model (POM):
+  - `pages/` holds objects for route-level pages.
+  - `components/` holds objects for reusable interactive regions when shared behavior warrants one.
+  - `fixtures/` composes and provides page objects or other shared test setup.
+  - Spec files describe end-to-end scenarios and remain responsible for assertions.
+- Page objects encapsulate locators and user-level actions, not application implementation details. Keep them focused; do not turn them into a second application layer or a home for test scenarios.
 
 ## Cross-layer dependency direction
 
