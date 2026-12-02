@@ -24,8 +24,8 @@ Use the websites and concepts in [Secondary inspiration](#secondary-inspiration)
 Apply the business-card palette consistently across both themes, maintaining accessible contrast. Do not assume a dark, moody palette or prescribe colors independently of the card.
 
 - Vinyl motifs: record grooves, a slowly rotating record in the hero (CSS animation), and subtle label-like circular elements.
-- Consider bold editorial typography (strong display font plus clean sans body), generous spacing, and large imagery where it fits the brand and page structure.
-- Use a third-party font library (Fontsource) for the chosen typefaces; choose fonts and weights during design implementation and verify Polish and English character support.
+- Use Manrope for headings and the wordmark, and Inter for body text and forms. Combine the typography with generous spacing and large imagery where it fits the brand and page structure.
+- Deliver both typefaces through Fontsource as specified in [Technical requirements](../technical/technical-requirements.md). Select the weights during design implementation and verify Polish and English character support.
 - Subtle, smooth scroll-triggered reveals, restrained hover and menu transitions.
 - Keep motion polished but not distracting; avoid effects that harm performance or cause layout shifts.
 - Reduce or disable nonessential motion under `prefers-reduced-motion`.

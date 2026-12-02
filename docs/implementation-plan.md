@@ -77,7 +77,7 @@ Quality gate (QG) = `npm run build`, `npm run lint`, `npm run format:check`, `np
 
 ### Stage 3 tasks
 
-1. **Tokens and themes:** CSS variables from the business-card palette, deliberately designed light and dark, inline no-flash script touching only `<html>`; select and bundle Fontsource typefaces. Check reload with a persisted theme, AA contrast, and font loading for Polish and English.
+1. **Tokens and themes:** CSS variables from the business-card palette, deliberately designed light and dark, inline no-flash script touching only `<html>`; bundle the selected Fontsource typefaces. Check reload with a persisted theme, AA contrast, and font loading for Polish and English.
 2. **Theme service:** signals-based, SSR-safe, `aria-pressed`. Unit tests for system default, persisted preference, toggle.
 3. **Icon library:** install the compatible stable `@lucide/angular` package for standard interface icons. Use custom SVG for the logo or distinctive vinyl artwork.
 4. **UI kit** in this order: Button, Card, SectionHeading, Icon, FormField, Accordion, Toast, Modal. Integrate Lucide through the shared Icon component; verify standalone, zoneless SSR and hydration, and localized accessible names on icon-only controls. One spec per control; Modal covers focus trap, Escape and focus return; Toast covers roles.
