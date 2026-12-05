@@ -119,6 +119,8 @@ The separate `docs/sanity-studio/` package is the CMS editor, not the Angular ap
 - Every shared component uses the `pic-shared-` selector prefix (for example `pic-shared-button`, `pic-shared-modal`, `pic-shared-toast`, `pic-shared-icon`); its class name retains the shared designation (for example `SharedButtonComponent`). Enforce the selector convention so non-shared components cannot use the `pic-` prefix and shared components cannot omit `pic-shared-`.
 - All other components, including the root, pages, and feature components, use Angular's `app-` selector prefix (for example `app-root`, `app-header`, `app-hero`, `app-contact`). Set the project prefix in `angular.json` to `app` and pass `--prefix app` to `ng new`; specify `pic-shared` explicitly when generating shared components.
 
+### `src/app/routes/`
+
 - Contains route definitions, route guards or resolvers, and lazy-loading configuration.
 - Contains route-level metadata and redirects for `/`, `/pl`, `/en`, and `**`.
 

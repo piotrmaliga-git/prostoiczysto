@@ -29,6 +29,7 @@ The site promotes vinyl record cleaning and flattening. Polish is the primary la
 
 ## Operating rules
 
+- On Windows PowerShell, if execution policy blocks `npm.ps1` or `npx.ps1`, use `npm.cmd` or `npx.cmd` respectively (for example, `npm.cmd run build`); do not change the execution policy. The documented `npm` commands remain the equivalent commands for other shells and CI.
 - Use the technical architecture as the implementation authority for the Angular stack, SSR, hydration, SEO, accessibility, and tooling.
 - Pull requests run build, Oxlint/Oxfmt lint and format checks, translation validation, accessibility (axe), unit, mutation (Stryker), E2E, and Lighthouse checks as sequential gates. Merges to `main` run build, unit, and E2E checks sequentially. Any failed gate stops the pipeline. The CI workflow is created in Stage 1 with build, lint, format and unit gates and gains each remaining gate in the stage that introduces it.
 - Make implementation decisions in small, independently verifiable steps.
