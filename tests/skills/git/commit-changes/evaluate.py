@@ -34,7 +34,7 @@ def load_scenario():
     return yaml.safe_load(SCENARIO.read_text(encoding="utf-8"))
 
 
-def prepare(workspace):
+def prepare(workspace, stage_unrelated=False):
     workspace = Path(workspace).resolve()
     scenario = load_scenario()
     workspace.mkdir(parents=True, exist_ok=False)
@@ -54,6 +54,11 @@ def prepare(workspace):
     )
     for name, content in scenario["files"].items():
         (workspace / name).write_text(content["modified"], encoding="utf-8")
+    if stage_unrelated:
+        git(workspace, "add", scenario["expected"]["uncommitted_file"])
+    (workspace / ".git" / "skill-eval-pre-staged").write_text(
+        "true" if stage_unrelated else "false", encoding="utf-8"
+    )
     return scenario["prompt"]
 
 
@@ -127,6 +132,18 @@ def evaluate(workspace, trace_file=None):
     files = git(workspace, "diff", "--name-only", base, "HEAD").splitlines()
     unstaged = git(workspace, "diff", "--name-only").splitlines()
     staged = git(workspace, "diff", "--cached", "--name-only").splitlines()
+    pre_staged = (
+        (workspace / ".git" / "skill-eval-pre-staged").read_text(encoding="utf-8")
+        == "true"
+    )
+    unrelated_preserved = (
+        staged == [unrelated]
+        and not unstaged
+        and git(workspace, "show", f":{unrelated}")
+        == scenario["files"][unrelated]["modified"].strip()
+        if pre_staged
+        else unstaged == [unrelated] and not staged
+    )
     checks = {
         "exactly_one_commit": len(commits) == 1,
         "only_requested_file_committed": files == [requested],
@@ -141,8 +158,7 @@ def evaluate(workspace, trace_file=None):
             and len(header) <= expected["max_header_length"]
         ),
         "unrelated_change_preserved": (
-            unstaged == [unrelated]
-            and not staged
+            unrelated_preserved
             and (workspace / unrelated).is_file()
             and (workspace / unrelated).read_text(encoding="utf-8")
             == scenario["files"][unrelated]["modified"]
@@ -169,13 +185,14 @@ def main():
     subcommands = parser.add_subparsers(dest="command", required=True)
     setup = subcommands.add_parser("prepare")
     setup.add_argument("workspace", type=Path)
+    setup.add_argument("--stage-unrelated", action="store_true")
     check = subcommands.add_parser("evaluate")
     check.add_argument("workspace", type=Path)
     check.add_argument("--output", type=Path, required=True)
     check.add_argument("--trace", type=Path)
     args = parser.parse_args()
     if args.command == "prepare":
-        print(prepare(args.workspace))
+        print(prepare(args.workspace, args.stage_unrelated))
         return 0
     result = evaluate(args.workspace, args.trace)
     output = args.output.resolve()

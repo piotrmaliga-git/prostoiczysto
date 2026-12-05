@@ -29,7 +29,7 @@ Provide `npm run i18n:check` (a dependency-free Node script) that:
 1. Extracts messages with `ng extract-i18n` to a temporary file and compares ids with `src/locale/messages.pl.xlf`.
 2. Fails on missing, stale or duplicate ids and on empty targets.
 3. Fails when a target equals its source, except for an allowlist of brand and machine names.
-4. Reports `[PLACEHOLDER]` targets as warnings, and as errors with `--strict` in the Stage 6 release gate.
+4. Reports `[PLACEHOLDER]` targets as warnings by default in Stages 2–5, including in the pull-request gate. With `--strict`, fail on any remaining `[PLACEHOLDER]` target. At Stage 6, change the required pull-request translation gate to `npm run i18n:check -- --strict` and use it as the release gate.
 
 Also set `i18nMissingTranslation` to `error` in `angular.json`. Prove the check with a negative test (removing one Polish unit must fail it) and unit-test the parser against fixture XLIFF files.
 
@@ -41,7 +41,7 @@ Also set `i18nMissingTranslation` to `error` in `angular.json`. Prove the check 
 
 ## Accessibility and performance automation
 
-- Use `@axe-core/playwright` in a shared fixture with the `wcag2a`, `wcag2aa` and `wcag21aa` tags; any violation fails the test. Expose the suite as `npm run a11y`; it is a pull-request CI gate (see [Technical requirements](./technical-requirements.md#pull-requests)) and also runs locally at the Stage 3 and Stage 4 gates. Run it for `/pl` and `/en`, light and dark themes, mobile and desktop viewports, and with the mobile menu, a toast and the lightbox open. Exclusions need a reason recorded in the gate report, not in a code comment. Automated checks do not replace the manual keyboard, contrast and reduced-motion checks below.
+- Use `@axe-core/playwright` in a shared fixture with the `wcag2a`, `wcag2aa` and `wcag21aa` tags; any violation fails the test. Expose the suite as `npm run a11y`; it is a pull-request CI gate (see [Technical requirements](./technical-requirements.md#pull-requests)) and also runs locally at the Stage 3 and Stage 4 gates. Run the base page matrix for `/pl` and `/en`, light and dark themes, and mobile and desktop viewports. Add an open-state check when each interactive feature is implemented: mobile menu at Stage 4A, toast when the shared Toast is introduced in Stage 3 (and again when used by Contact in Stage 5), and lightbox only if it is implemented for release in Stage 4C. Do not block a stage on an unimplemented or explicitly deferred feature; record any unavailable state and cover it at the stage that introduces it. Exclusions need a reason recorded in the gate report, not in a code comment. Automated checks do not replace the manual keyboard, contrast and reduced-motion checks below.
 - In Stage 6, make `@lhci/cli` a required pull-request gate against the production build served over HTTP for both `/pl` and `/en`. For each locale, assert accessibility and SEO at least 0.95, best practices at least 0.9, and CLS at most 0.1; report performance as a warning until a baseline exists. Collect three runs per locale and configure the aggregation explicitly; retain the reports for both locales even when an assertion fails.
 - Verify the gate itself: a deliberately unreachable locale and a deliberately impossible assertion must each fail the check. Restore the real configuration and verify both locale reports identify the intended production pages. A server, collection, or missing-report error must fail the gate rather than produce a passing result.
 

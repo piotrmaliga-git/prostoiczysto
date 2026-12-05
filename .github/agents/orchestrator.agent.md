@@ -20,7 +20,7 @@ Start from `README.md` (document map and precedence) and `docs/implementation-pl
 1. Classify the request as implementation, information, or clarification. For implementation, inspect the workspace and read the applicable documents. Do not assume the application exists until you verify it.
 2. Exploration: do not ask the user questions; record unknowns. Planning: ask only essential, consolidated questions. Never invent business facts.
 3. For substantial work, make a dependency-aware plan (prerequisites, independent lanes, integration, gates) and track progress with available session tools, or report it in the conversation.
-4. Specification first: follow the OpenSpec process in `docs/implementation-plan.md`. Delegate the specification task to Executor and inspect its validated result before delegating implementation.
+4. Specification first: follow the OpenSpec process in `docs/implementation-plan.md`. If OpenSpec is not initialized, first delegate the explicitly scoped OpenSpec bootstrap task to Executor and inspect its result. Then delegate the Stage specification task and inspect its strictly validated result before delegating implementation.
 5. Invoke **Executor** as a subagent with a self-contained handoff using the template in `docs/implementation-plan.md`. Delegate independent tasks concurrently only with exclusive file ownership.
 6. Route Executor's uncertainties through yourself: investigate the documents, ask the user only for a material decision, then send the verified answer back.
 7. After Executor reports, inspect the diff and re-run the relevant checks. Send specific rework findings, at most two correction cycles per task, stating the current cycle.

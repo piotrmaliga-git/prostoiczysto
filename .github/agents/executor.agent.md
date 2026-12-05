@@ -26,6 +26,7 @@ Before editing, confirm the handoff states the outcome, acceptance criteria, in-
 
 ## OpenSpec
 
+- The explicitly named OpenSpec bootstrap task may initialize the project and create or update only the generated OpenSpec setup files, project-scoped OpenSpec skills, `openspec/config.yaml`, and the README OpenSpec link named in its handoff. Verify initialization and skill discovery as requested; do not write application code or create a stage change as part of bootstrap.
 - For a specification task, create or update only the named change under `openspec/changes/` from the cited documents, as defined in `docs/implementation-plan.md`. Validate it with `openspec validate <change> --strict` and write no application code.
 - When implementing a change, follow its specs and `tasks.md`, and mark a task done only after its checks pass. If a spec proves wrong, report it to Orchestrator instead of diverging.
 - On Windows PowerShell, use `npx.cmd --yes @fission-ai/openspec@latest <command>` if `openspec` is not installed.
