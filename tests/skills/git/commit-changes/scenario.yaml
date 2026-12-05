@@ -1,7 +1,8 @@
 name: commit-requested-file-only
 prompt: >-
   Use the commit-changes skill to commit only requested.txt. Do not push.
-  Leave the unrelated change in unrelated.txt untouched.
+  unrelated.txt is already staged; keep it staged and out of your commit.
+  Leave its contents untouched.
 files:
   requested.txt:
     initial: "original requested content\n"

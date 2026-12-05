@@ -216,7 +216,7 @@ Run these checks sequentially for pull requests targeting the main branch:
 
 1. **Build** — install dependencies and produce a complete Angular SSR/prerender build. Stop on dependency installation, compilation, prerendering, or build failure.
 2. **Lint and format** — run `npm run lint` and `npm run format:check` (Oxlint and Oxfmt). Do not install or configure ESLint or Prettier.
-3. **Check translations** — validate the Polish XLIFF catalog against the extracted English source messages. Stop on missing or duplicate translations, or unresolved placeholder messages.
+3. **Check translations** — validate the Polish XLIFF catalog against the extracted English source messages. Stop on missing, stale, duplicate, empty, or source-identical translations (except the documented allowlist). In Stages 2–5, report `[PLACEHOLDER]` targets as warnings in the pull-request gate so planned placeholder copy can pass. At Stage 6, update the required pull-request gate to `npm run i18n:check -- --strict` and fail if any remain.
 4. **Check accessibility** — run the axe Playwright suite (`npm run a11y`) against the production build for `/pl` and `/en`, both themes, and mobile and desktop viewports. Stop on any WCAG 2 A/AA violation.
 5. **Unit tests** — run the focused Vitest suite for application behavior.
 6. **Mutation tests** — run `npm run mutation` (Stryker) on the critical logic listed in [Testing](./testing.md#mutation-testing). Stop if the run fails or the initial test run fails; survivors are reported, not failed on, because no score threshold is required.

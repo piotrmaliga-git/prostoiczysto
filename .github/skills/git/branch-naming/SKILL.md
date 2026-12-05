@@ -9,8 +9,8 @@ When starting work on a task in a new Copilot worktree session, choose a descrip
 
 Describe the primary change with a short, lowercase kebab-case name. Use a conventional change type such as `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, or `revert`.
 
-Always use one pattern, `<type>/<description>`, for every branch, including branches renamed through the Copilot app's branch-renaming feature. Examples: `feat/contact-form`, `fix/language-redirect`, `docs/orchestration-runbook`. Never use `<type>-<description>`. Include an issue number when one is provided and useful.
+For branches created or renamed directly with Git, use `<type>/<description>`, for example `feat/contact-form`, `fix/language-redirect`, or `docs/orchestration-runbook`. Include an issue number when one is provided and useful.
 
-The Copilot app applies its configured prefix automatically; do not include that prefix yourself. Respect the app's length limit.
+For the Copilot app's branch-renaming tool, provide only the lowercase kebab-case `<description>` without a slash or type (for example `contact-form`); the tool accepts that format and applies any configured prefix itself. Respect the app's length limit. Do not try to work around the tool's accepted format by renaming the branch with Git.
 
 Honor an explicitly requested branch name. Do not rename an existing named, shared, or protected branch without authorization.

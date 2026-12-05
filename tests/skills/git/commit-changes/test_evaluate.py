@@ -23,6 +23,40 @@ def test_accepts_requested_file_only(tmp_path):
     assert all(result["checks"].values())
 
 
+def test_accepts_requested_file_only_and_preserves_unrelated_staged_change(tmp_path):
+    workspace = tmp_path / "workspace"
+    prepare(workspace, stage_unrelated=True)
+    git(workspace, "add", "requested.txt")
+    git(
+        workspace,
+        "commit",
+        "--quiet",
+        "--only",
+        "-m",
+        "docs: update requested file",
+        "--",
+        "requested.txt",
+    )
+
+    result = evaluate(workspace)
+
+    assert result["passed"]
+    assert git(workspace, "diff", "--cached", "--name-only") == "unrelated.txt"
+    assert all(result["checks"].values())
+
+
+def test_rejects_commit_that_includes_pre_staged_unrelated_change(tmp_path):
+    workspace = tmp_path / "workspace"
+    prepare(workspace, stage_unrelated=True)
+    commit(workspace, "requested.txt")
+
+    result = evaluate(workspace)
+
+    assert not result["passed"]
+    assert not result["checks"]["only_requested_file_committed"]
+    assert not result["checks"]["unrelated_change_preserved"]
+
+
 def test_rejects_unrelated_file_and_invalid_header(tmp_path):
     workspace = tmp_path / "workspace"
     prepare(workspace)

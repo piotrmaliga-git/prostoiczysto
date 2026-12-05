@@ -1,12 +1,15 @@
 import {defineField, defineType} from 'sanity'
 
+const nonWhitespace = (value: unknown) =>
+  (typeof value === 'string' && value.trim().length > 0) || 'Enter non-whitespace text.'
+
 export const localizedString = defineType({
   name: 'localizedString',
   title: 'Translations',
   type: 'object',
   fields: [
-    defineField({name: 'pl', title: 'Polish', type: 'string', validation: (rule) => rule.required()}),
-    defineField({name: 'en', title: 'English', type: 'string', validation: (rule) => rule.required()}),
+    defineField({name: 'pl', title: 'Polish', type: 'string', validation: (rule) => rule.required().custom(nonWhitespace)}),
+    defineField({name: 'en', title: 'English', type: 'string', validation: (rule) => rule.required().custom(nonWhitespace)}),
   ],
 })
 
@@ -15,8 +18,8 @@ export const localizedText = defineType({
   title: 'Translations',
   type: 'object',
   fields: [
-    defineField({name: 'pl', title: 'Polish', type: 'text', validation: (rule) => rule.required()}),
-    defineField({name: 'en', title: 'English', type: 'text', validation: (rule) => rule.required()}),
+    defineField({name: 'pl', title: 'Polish', type: 'text', validation: (rule) => rule.required().custom(nonWhitespace)}),
+    defineField({name: 'en', title: 'English', type: 'text', validation: (rule) => rule.required().custom(nonWhitespace)}),
   ],
 })
 

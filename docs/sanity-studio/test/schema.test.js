@@ -44,6 +44,7 @@ async function validate(value) {
   return validateDocument({
     document: value,
     schema,
+    customValidation: true,
     getDocumentExists: async () => true,
     validateReferenceTypes: false,
   })
@@ -67,4 +68,17 @@ test('rejects missing translations, alt text, negative prices and incomplete FAQ
   assert.ok(paths.includes('aboutImage.alt.en'))
   assert.ok(paths.includes('prices.cleaning'))
   assert.ok(paths.includes('faq'))
+})
+
+test('rejects whitespace-only localized strings and text', async () => {
+  const invalid = structuredClone(document)
+  invalid.heroTitle.pl = '   '
+  invalid.heroText.en = '\n\t'
+  invalid.aboutImage.alt.pl = '  '
+  const result = await validate(invalid)
+  const paths = result.markers.map((marker) => marker.path.join('.'))
+  assert.equal(result.status, 'failed')
+  assert.ok(paths.includes('heroTitle.pl'))
+  assert.ok(paths.includes('heroText.en'))
+  assert.ok(paths.includes('aboutImage.alt.pl'))
 })
