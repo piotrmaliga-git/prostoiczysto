@@ -9,6 +9,7 @@ This roadmap divides implementation into validated stages. The [product requirem
 - Update the relevant status as work progresses. A stage may be split into smaller tasks, each with focused validation.
 - Keep unconfirmed business details as marked placeholders. Do not copy reference-site branding or invent customer-facing facts.
 - Commit small and often with `commit-changes`: after each logical implementation step that passes its checks (several commits per task are expected), so the history reads clearly step by step; do not batch steps into one commit. Pushes and pull requests require a separate user request.
+- Spec first with OpenSpec: see [OpenSpec process](#openspec-process). Changes are created at stage start, not in advance.
 - Follow the task breakdown, handoff template, and gate evidence rules below.
 
 ## Status
@@ -126,6 +127,27 @@ Ask once, consolidated, in the planning phase of the stage that needs the answer
 2. **Stage 4:** is the lightbox in scope for the first release?
 3. **Stage 6:** are the domain, DNS and contact email confirmed?
 4. **Stage 3:** is a vector logo available, or should the mark be recreated from the business card?
+
+## Agent reading map
+
+Agents carry no project facts; they read these documents for the kind of work.
+
+- Always: [README](../README.md) (map and precedence) and this plan (process, gates, templates, definition of done).
+- Structure and placement of code: [architecture](technical/architecture.md).
+- Stack, code rules (standalone, OnPush, zoneless, no comments, constants and translations in `utils/`, aliases, Oxlint/Oxfmt, no ESLint/Prettier), SSR, hydration, i18n, CI, SEO: [technical requirements](technical/technical-requirements.md).
+- Visitor-facing behavior, business facts, sections, shared UI kit: [product requirements](product/product-requirements.md).
+- Visual direction, assets and the shared placeholder image: [design and assets](product/design-and-assets.md).
+- Tests, mutation, translation, accessibility and performance checks: [testing](technical/testing.md).
+- The Angular application lives at the repository root; preserve `.github/` and `docs/`.
+
+## OpenSpec process
+
+1. If `openspec/` does not exist, run `openspec init --tools github-copilot`, add the project context and rules to `openspec/config.yaml` (docs are the source of truth; specs describe behavior only; each change ends with its stage gate), and link OpenSpec from the README.
+2. At the start of each stage, one Executor specification task creates a single change in `openspec/changes/<stage-name>/` by transferring only that stage's requirements from these docs: `proposal.md`, `specs/<capability>/spec.md` (behavior and scenarios only, each traceable to a source doc), `design.md` (technical decisions), `tasks.md` (specification, implementation and gate tasks).
+3. Validate with `openspec validate <change> --strict`; the Orchestrator inspects it before implementation. Commit the specification separately.
+4. Implement from the change with `openspec-apply-change`, ticking tasks as checks pass.
+5. After the stage gate passes, archive with `openspec-archive-change`.
+6. The docs remain authoritative; do not duplicate them beyond what the specs need, and never invent business facts.
 
 ## Orchestration rules
 
