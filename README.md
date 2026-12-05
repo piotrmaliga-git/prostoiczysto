@@ -16,7 +16,7 @@ The site promotes vinyl record cleaning and flattening. Polish is the primary la
 - [Project architecture](docs/technical/architecture.md) — Repository structure, Angular layers, responsibilities, and dependency direction.
 - [Technical requirements](docs/technical/technical-requirements.md) — Stack, SSR/hydration, CI/CD, SEO, and accessibility.
 - [Testing](docs/technical/testing.md) — Key unit, component, browser, and hydration acceptance checks.
-- [Sanity Studio trial](sanity-studio/README.md) — Separate CMS editor setup; website integration is not yet implemented.
+- [Sanity Studio trial](docs/sanity-studio/README.md) — Separate CMS editor setup; website integration is not yet implemented.
 
 ### Development agents
 

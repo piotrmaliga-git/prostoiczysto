@@ -16,14 +16,14 @@ This roadmap divides implementation into validated stages. The [product requirem
 
 The application has not yet been scaffolded. All stages below are pending.
 
-- **Sanity CMS:** a separate Studio trial and bilingual schema exist in `sanity-studio/`. A real Sanity project, dataset, editor access, Angular integration, and publishing workflow are still pending.
+- **Sanity CMS:** a separate Studio trial and bilingual schema exist in `docs/sanity-studio/`. A real Sanity project, dataset, editor access, Angular integration, and publishing workflow are still pending.
 - **Icons:** Lucide is the planned library, but it has not been installed or integrated into the Angular application.
 
 ### 1. Foundation — pending
 
 Scaffold the Angular application directly at the repository root (preserving `.github/` and `docs/`), not in a subdirectory. Set up the documented runtime and npm versions, lockfile, SSR-capable build, Oxlint, Oxfmt, Vitest, Playwright, and local Husky hooks with Commitlint.
 
-**Gate:** The application builds; lint and format checks pass; the test runners can execute a focused smoke test; the local pre-commit and commit-msg hooks enforce the documented checks. Record the commands and results.
+**Gate:** OpenSpec is initialized with project-scoped skills, their discovery is verified in the target agent runtime, and the Stage 1 change validates strictly; the application builds; lint and format checks pass; the test runners can execute a focused smoke test; the local pre-commit and commit-msg hooks enforce the documented checks. Record the commands and results.
 
 ### 2. Rendering and languages — pending
 
@@ -61,11 +61,13 @@ Quality gate (QG) = `npm run build`, `npm run lint`, `npm run format:check`, `np
 
 ### Stage 1 tasks
 
+**Prerequisite — OpenSpec:** Run `openspec init --tools github-copilot --scope project` if `openspec/` is absent, configure and review the generated project files as described in the [OpenSpec process](#openspec-process), then create and strictly validate the Stage 1 change before implementation.
+
 1. **Scaffold:** non-interactive `ng new` flags (standalone, zoneless, SSR, `--prefix app`, `--style scss`); pinned Node/npm in `.nvmrc`, `engines`, and `packageManager`. Configure and verify zoneless client, server, and test environments as specified in [Technical requirements](technical/technical-requirements.md#zoneless-change-detection). Add a root `.gitignore` containing `node_modules/`, `dist/`, `.angular/`, `.stryker-tmp/`, `reports/`, `coverage/`, `playwright-report/`, `test-results/`, `.env`, `.env.*`, `!.env.example`, `__pycache__/`, `.pytest_cache/` and `.DS_Store`. Check: build; `npm ci` from a clean clone; application files live at the repository root, with `.github/` and `docs/` preserved (use `ng new` into a temporary directory and move files if needed).
 2. **Tooling:** Oxlint (with the `sort-imports` rule enabled as an error), Oxfmt, Tailwind, SCSS 7-1 structure, TypeScript path aliases (`@pages`, `@components`, `@shared`, `@routes`, `@service`, `@pipes`, `@utils`, `@environments`) and scripts. Check lint and format; verify the Angular build applies both a Tailwind utility and a custom SCSS rule; prove an alias resolves in build, Vitest, and SSR; prove that an unsorted import fails lint; record what Oxlint/Oxfmt cover in Angular templates (`@if`, `@for`, `i18n`). Do not add ESLint or Prettier.
 3. **Test runners:** Vitest smoke test, Playwright config and smoke test. Spike Stryker and verify that a known behavior change is caught and reported as a killed mutant (see [Testing](technical/testing.md#mutation-testing)); record commands, results, and any limits.
 4. **Hooks:** Husky pre-commit and commit-msg configured at the Git root (`.husky/` and `prepare` script in the root `package.json`). Prove on a temporary branch that a lint error is rejected, a non-conventional message is rejected, and a valid commit passes.
-5. **CI skeleton:** `.github/workflows/` pull-request workflow running from the repository root (`npm ci`, `cache-dependency-path: package-lock.json`) with build, lint, format check and unit tests as sequential gates. Preserve the existing PR skill evaluator self-tests; they do not execute agent scenarios. Each later stage adds its gate (`i18n:check` in Stage 2, `a11y` in Stage 3, E2E with the first E2E test, mutation in Stage 5); Stage 6 adds the required Lighthouse gate and finalizes the full documented pipeline. No deployment step.
+5. **CI skeleton:** `.github/workflows/` pull-request workflow running from the repository root (`npm ci`, `cache-dependency-path: package-lock.json`) with build, lint, format check and unit tests as sequential gates. Add a push-to-`main` workflow with sequential build, unit and E2E checks against the same revision and lockfile, including browser setup and production serving; validate its triggers and failure propagation. Preserve the existing PR agent and skill evaluator self-tests and Studio checks; the evaluator self-tests do not execute agent scenarios. Each later stage adds its gate (`i18n:check` in Stage 2, `a11y` in Stage 3, E2E with the first E2E test, mutation in Stage 5); Stage 6 adds the required Lighthouse gate and finalizes the full documented pipeline. No deployment step.
 
 ### Stage 2 tasks
 
@@ -74,7 +76,7 @@ Quality gate (QG) = `npm run build`, `npm run lint`, `npm run format:check`, `np
 3. **Localized 404:** lazy `**` route; one 404 per locale and a Polish fallback.
 4. **i18n tooling:** `i18n:extract` and `i18n:check` (see [Testing](technical/testing.md#translation-validation)).
 5. **Hydration baseline:** a shared Playwright fixture failing on console errors, hydration warnings and NG0506; prove it fails on a forced error.
-6. **Sanity CMS integration:** the standalone Studio and bilingual schema are already in `sanity-studio/`; create the owner-managed project and dataset and verify editor sign-in and publishing. Connect the Angular application to a validated published-content snapshot for both prerendering and hydration, and test with deterministic fixtures. Production publishing requires approved hosting and deployment.
+6. **Sanity CMS integration:** the standalone Studio and bilingual schema are already in `docs/sanity-studio/`; create the owner-managed project and dataset and verify editor sign-in and publishing. Connect the Angular application to a validated published-content snapshot for both prerendering and hydration, and test with deterministic fixtures. Production publishing requires approved hosting and deployment.
 
 ### Stage 3 tasks
 
@@ -142,7 +144,7 @@ Agents carry no project facts; they read these documents for the kind of work.
 
 ## OpenSpec process
 
-1. If `openspec/` does not exist, run `openspec init --tools github-copilot`, add the project context and rules to `openspec/config.yaml` (docs are the source of truth; specs describe behavior only; each change ends with its stage gate), and link OpenSpec from the README.
+1. If `openspec/` does not exist, run `openspec init --tools github-copilot --scope project`, review the generated project-scoped skills and files without overwriting existing project customizations, add the project context and rules to `openspec/config.yaml` (docs are the source of truth; specs describe behavior only; each change ends with its stage gate), and link OpenSpec from the README. Commit the necessary project files so the process does not depend on user-level skills. Verify the target runtime discovers the generated skills (currently under `.agents/skills/`); restart or refresh it if required and report a blocker if discovery fails.
 2. At the start of each stage, one Executor specification task creates a single change in `openspec/changes/<stage-name>/` by transferring only that stage's requirements from these docs: `proposal.md`, `specs/<capability>/spec.md` (behavior and scenarios only, each traceable to a source doc), `design.md` (technical decisions), `tasks.md` (specification, implementation and gate tasks).
 3. Validate with `openspec validate <change> --strict`; the Orchestrator inspects it before implementation. Commit the specification separately.
 4. Implement from the change with `openspec-apply-change`, ticking tasks as checks pass.
@@ -157,7 +159,7 @@ Agents carry no project facts; they read these documents for the kind of work.
 - One Executor handoff per task; independent tasks may have concurrent Executors. Assign exclusive file ownership, including tests and generated outputs. Use isolated workspaces where available, with an explicit base revision and integration method; in a shared workspace serialize Git writes, dependency installs, shared build outputs and edits to shared files. Integrate routes, shared APIs, package manifests, lockfiles, translations and common test configuration in one coordinated task after the relevant lanes finish. Serialize work if these boundaries cannot be maintained.
 - The Orchestrator inspects each diff and re-runs the task checks; at most two correction cycles per task, counted across Executor and Orchestrator. Recheck the integrated result before declaring a gate passed. Keep stage prerequisites and CI gates sequential as specified in [Technical requirements](technical/technical-requirements.md#github-actions-cicd).
 - After a stage's tasks, run the full gate, collect evidence, and get the independent review. Fix findings within the cycle limit.
-- Orchestrator may use `branch-naming` at the start of a stage and `commit-changes` after a task passes its checks, reporting each action to the user. `push-changes` (requires a successful `npm run build`) and `pull-request-description` still need an explicit user request.
+- Orchestrator may use `branch-naming` at the start of a stage and reports the action. Executor uses `commit-changes` after checks pass; Orchestrator does not commit. `push-changes` (requires a successful `npm run build`) and `pull-request-description` still need an explicit user request.
 - The agent definitions pin specific models; if one is unavailable, report it instead of substituting silently.
 
 ### Executor handoff template
@@ -202,4 +204,4 @@ Correction cycles used:
 
 ## Skills
 
-`branch-naming` when starting a stage and `commit-changes` after a task passes its checks may be used by Orchestrator without a separate request; `push-changes` only on explicit request and after a successful `npm run build`; `pull-request-description` only on explicit request, at the end of a stage using the gate evidence report. Use the project skills [`e2e`](../.github/skills/playwright/e2e/SKILL.md) for E2E work and [`screenshot-evidence`](../.github/skills/playwright/screenshot-evidence/SKILL.md) for visual evidence. The `playwright-explore-website` and `playwright-generate-test` skills are optional interactive aids; automated Playwright runs remain the evidence and tests follow the repository's `e2e/` structure.
+Orchestrator may use `branch-naming` when starting a stage; Executor uses `commit-changes` after a task passes its checks. `push-changes` is only for an explicit request and after a successful `npm run build`; `pull-request-description` is only for an explicit request, at the end of a stage using the gate evidence report. Use the project skills [`e2e`](../.github/skills/playwright/e2e/SKILL.md) for E2E work and [`screenshot-evidence`](../.github/skills/playwright/screenshot-evidence/SKILL.md) for visual evidence. The `playwright-explore-website` and `playwright-generate-test` skills are optional interactive aids; automated Playwright runs remain the evidence and tests follow the repository's `e2e/` structure.

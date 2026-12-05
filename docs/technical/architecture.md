@@ -25,11 +25,11 @@ repository-root/
 │   │   ├── architecture.md
 │   │   ├── technical-requirements.md
 │   │   └── testing.md
-│   └── images/
-├── sanity-studio/
-│   ├── schemaTypes/
-│   ├── sanity.config.ts
-│   └── package.json
+│   ├── images/
+│   └── sanity-studio/
+│       ├── schemaTypes/
+│       ├── sanity.config.ts
+│       └── package.json
 ├── .husky/
 │   ├── pre-commit
 │   └── commit-msg
@@ -91,7 +91,7 @@ repository-root/
 
 The exact scaffold may place SSR and server configuration files in additional Angular-generated locations. Do not move or rename the application layers above unless a task explicitly updates this architecture. GitHub workflows run application commands from the repository root.
 
-The separate `sanity-studio/` package is the CMS editor, not the Angular application. Its setup and checks are documented in its README; its lockfile and dependencies are independent of the future root application.
+The separate `docs/sanity-studio/` package is the CMS editor, not the Angular application. Its setup and checks are documented in its README; its lockfile and dependencies are independent of the future root application.
 
 ## Folder responsibilities
 
