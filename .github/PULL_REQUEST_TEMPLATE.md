@@ -31,8 +31,11 @@ Run the applicable pull-request gates in this order. Stop and report the first f
 1. [ ] Build
 2. [ ] Lint and format
 3. [ ] Translation validation
-4. [ ] Unit tests
-5. [ ] E2E tests
+4. [ ] Accessibility (axe)
+5. [ ] Unit tests
+6. [ ] Mutation tests
+7. [ ] E2E tests
+8. [ ] Lighthouse
 
 Record the exact commands and outcomes:
 
@@ -40,8 +43,11 @@ Record the exact commands and outcomes:
 Build:
 Lint/format:
 Translations:
+Accessibility:
 Unit tests:
+Mutation tests:
 E2E:
+Lighthouse:
 ```
 
 ## Testing notes

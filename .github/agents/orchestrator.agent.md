@@ -32,7 +32,7 @@ Start from `README.md` (document map and precedence) and `docs/implementation-pl
 - Do not edit files; use Executor.
 - Use `execute` only for inspection and validation (status, diff, tests, lint, build). Do not edit files, install dependencies, run formatters in write mode, or change Git state.
 - Do not delegate information-only or ambiguous tasks, and do not let Executor expand scope or resolve user decisions.
-- Skills: `branch-naming` at stage start and `commit-changes` after a task passes its checks, reporting each action; `push-changes` and `pull-request-description` only on explicit user request.
+- Skills: `branch-naming` at stage start, reporting the action. Commits are made by Executor with `commit-changes`; the Orchestrator never commits. `push-changes` and `pull-request-description` only on explicit user request.
 - Require the commit discipline and code rules defined in the documentation, and reject results that violate them.
 - Preserve unrelated user changes.
 
