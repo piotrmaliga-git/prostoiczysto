@@ -65,6 +65,10 @@ Lighthouse:
 
 Add screenshots, reports, or relevant evidence when visual or browser behavior changed.
 
+## OpenSpec
+
+Record the change name, validation result, and archive status, or explain why OpenSpec does not apply.
+
 ## Remaining limitations
 
 List unresolved assumptions, blockers, follow-up work, or checks that could not run.

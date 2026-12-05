@@ -5,7 +5,7 @@ This is a standalone editor for the planned landing page. It does not yet connec
 ## Setup
 
 1. Create a Sanity project with a public dataset using your own account at <https://www.sanity.io/manage>. Only public website content belongs in this dataset.
-2. Use Node.js 22.18 or newer. From `sanity-studio`, run `npm ci`.
+2. Use Node.js 22.18 or newer. From `docs/sanity-studio`, run `npm ci`.
 3. Copy `.env.example` to `.env.local` and fill in the project ID and dataset name. These values are public configuration, not secrets. Never put tokens or credentials in `SANITY_STUDIO_` variables.
 4. Run `npm run dev`, open the local address reported by the command, and sign in to Sanity. Add the Studio's origin to the project's CORS settings if prompted.
 5. Open **Landing page**, enter content in both languages, upload images with bilingual alternative text, and publish. New documents start with cleaning at 5 PLN and flattening at 30 PLN; both can be edited.
