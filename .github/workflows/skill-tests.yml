@@ -1,7 +1,10 @@
 name: PR agent and skill evaluator checks
 
+run-name: Evaluator checks for ${{ github.event.pull_request.title || github.ref_name }}
+
 on:
   pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
